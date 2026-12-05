@@ -1,0 +1,12 @@
+node_modules/
+*.log
+.DS_Store
+coverage/
+*.tgz
+*.vsix
+/reqlint-report.html
+/reqlint-card.svg
+/reqlint.sarif
+/reqlint-badge.json
+vscode-extension/core/
+vscode-extension/LICENSE

@@ -1,0 +1,19 @@
+{
+  "name": "reqlint",
+  "description": "ESLint for requirements. 25 deterministic rules (EARS/INCOSE style) catch vague words, missing acceptance criteria, compound stories and untestable \"shall\"s in Markdown specs, Gherkin and Jira CSV exports. CLI, GitHub Action with SARIF, VS Code extension. Local-first, zero dependencies.",
+  "topics": [
+    "product-management",
+    "requirements",
+    "linter",
+    "user-stories",
+    "acceptance-criteria",
+    "business-analysis",
+    "ears",
+    "incose",
+    "gherkin",
+    "sarif",
+    "github-action",
+    "vscode-extension"
+  ],
+  "homepage": ""
+}

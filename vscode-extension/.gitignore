@@ -1,0 +1,4 @@
+core/
+*.vsix
+LICENSE
+node_modules/

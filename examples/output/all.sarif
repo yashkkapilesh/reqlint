@@ -1,0 +1,2713 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "reqlint",
+          "semanticVersion": "0.1.0",
+          "informationUri": "https://github.com/yashkkapilesh/reqlint",
+          "rules": [
+            {
+              "id": "REQ001",
+              "name": "VagueAdjective",
+              "shortDescription": {
+                "text": "vague-adjective: Flags vague adjectives and adverbs (robust, adequate, scalable, several) that cannot be verified."
+              },
+              "fullDescription": {
+                "text": "Words like \"robust\", \"adequate\" or \"scalable\" mean different things to every reader, so nobody can write a test for them. INCOSE GtWR rule R7 (vague terms) asks for concrete, measurable wording."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ001.md",
+              "help": {
+                "text": "Words like \"robust\", \"adequate\" or \"scalable\" mean different things to every reader, so nobody can write a test for them. INCOSE GtWR rule R7 (vague terms) asks for concrete, measurable wording.\n\nFix: Replace the word with the concrete condition or number it stands for. The hint for each word suggests a pattern.",
+                "markdown": "Words like \"robust\", \"adequate\" or \"scalable\" mean different things to every reader, so nobody can write a test for them. INCOSE GtWR rule R7 (vague terms) asks for concrete, measurable wording.\n\n**Fix:** Replace the word with the concrete condition or number it stands for. The hint for each word suggests a pattern.\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ001.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "ambiguity",
+                "tags": [
+                  "requirements",
+                  "ambiguity"
+                ]
+              }
+            },
+            {
+              "id": "REQ002",
+              "name": "WeaselWords",
+              "shortDescription": {
+                "text": "weasel-words: Flags weasel words (usually, generally, ideally, typically) that make a requirement optional or vague."
+              },
+              "fullDescription": {
+                "text": "A weasel word leaves room for \"it usually works\" to count as passing. It also hides the exceptions the team needs to design for."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ002.md",
+              "help": {
+                "text": "A weasel word leaves room for \"it usually works\" to count as passing. It also hides the exceptions the team needs to design for.\n\nFix: Delete the word. If there really are exceptions, list them as separate requirements.",
+                "markdown": "A weasel word leaves room for \"it usually works\" to count as passing. It also hides the exceptions the team needs to design for.\n\n**Fix:** Delete the word. If there really are exceptions, list them as separate requirements.\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ002.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "ambiguity",
+                "tags": [
+                  "requirements",
+                  "ambiguity"
+                ]
+              }
+            },
+            {
+              "id": "REQ003",
+              "name": "SubjectiveTerms",
+              "shortDescription": {
+                "text": "subjective-terms: Flags subjective quality words (user-friendly, intuitive, easy, seamless) that need an observable criterion."
+              },
+              "fullDescription": {
+                "text": "\"User-friendly\" is an opinion, not a requirement. Usability can be specified with task completion rates, time on task, error rates or SUS scores."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ003.md",
+              "help": {
+                "text": "\"User-friendly\" is an opinion, not a requirement. Usability can be specified with task completion rates, time on task, error rates or SUS scores.\n\nFix: Replace the adjective with an observable usability target.",
+                "markdown": "\"User-friendly\" is an opinion, not a requirement. Usability can be specified with task completion rates, time on task, error rates or SUS scores.\n\n**Fix:** Replace the adjective with an observable usability target.\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ003.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "ambiguity",
+                "tags": [
+                  "requirements",
+                  "ambiguity"
+                ]
+              }
+            },
+            {
+              "id": "REQ004",
+              "name": "UnmeasurablePerformance",
+              "shortDescription": {
+                "text": "unmeasurable-performance: Flags performance words (fast, quickly, real-time, responsive) used without any number."
+              },
+              "fullDescription": {
+                "text": "Performance requirements are the ones most often argued about at acceptance time. Without a number, load profile and percentile, \"fast\" cannot pass or fail."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ004.md",
+              "help": {
+                "text": "Performance requirements are the ones most often argued about at acceptance time. Without a number, load profile and percentile, \"fast\" cannot pass or fail.\n\nFix: State the bound (time, throughput or availability), the percentile and the load it applies to.",
+                "markdown": "Performance requirements are the ones most often argued about at acceptance time. Without a number, load profile and percentile, \"fast\" cannot pass or fail.\n\n**Fix:** State the bound (time, throughput or availability), the percentile and the load it applies to.\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ004.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "verifiability",
+                "tags": [
+                  "requirements",
+                  "verifiability"
+                ]
+              }
+            },
+            {
+              "id": "REQ005",
+              "name": "PassiveNoActor",
+              "shortDescription": {
+                "text": "passive-no-actor: Flags passive requirements (\"shall be validated\") that never say who or what performs the action."
+              },
+              "fullDescription": {
+                "text": "A passive requirement hides the responsible component. \"The password shall be encrypted\" does not say whether the client, the API or the database does it, so nobody owns it."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ005.md",
+              "help": {
+                "text": "A passive requirement hides the responsible component. \"The password shall be encrypted\" does not say whether the client, the API or the database does it, so nobody owns it.\n\nFix: Use active voice: \"<actor> shall <verb> <object>\". The hint generates a draft with the configured default actor.",
+                "markdown": "A passive requirement hides the responsible component. \"The password shall be encrypted\" does not say whether the client, the API or the database does it, so nobody owns it.\n\n**Fix:** Use active voice: \"<actor> shall <verb> <object>\". The hint generates a draft with the configured default actor.\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ005.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "clarity",
+                "tags": [
+                  "requirements",
+                  "clarity"
+                ]
+              }
+            },
+            {
+              "id": "REQ006",
+              "name": "CompoundRequirement",
+              "shortDescription": {
+                "text": "compound-requirement: Flags requirements where \"and\"/\"or\" joins two separate behaviours, and the ambiguous \"and/or\"."
+              },
+              "fullDescription": {
+                "text": "A requirement that bundles two behaviours cannot be traced, tested or descoped independently: if one half passes and the other fails, what is the status?"
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ006.md",
+              "help": {
+                "text": "A requirement that bundles two behaviours cannot be traced, tested or descoped independently: if one half passes and the other fails, what is the status?\n\nFix: Split the statement into one requirement per behaviour. The hint drafts both halves.",
+                "markdown": "A requirement that bundles two behaviours cannot be traced, tested or descoped independently: if one half passes and the other fails, what is the status?\n\n**Fix:** Split the statement into one requirement per behaviour. The hint drafts both halves.\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ006.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "singularity",
+                "tags": [
+                  "requirements",
+                  "singularity"
+                ]
+              }
+            },
+            {
+              "id": "REQ007",
+              "name": "MultipleShall",
+              "shortDescription": {
+                "text": "multiple-shall: Flags a single requirement that contains more than one shall/must/should."
+              },
+              "fullDescription": {
+                "text": "Each \"shall\" is a separate obligation that needs its own ID, test and status. Two in one statement means two requirements share one identity."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ007.md",
+              "help": {
+                "text": "Each \"shall\" is a separate obligation that needs its own ID, test and status. Two in one statement means two requirements share one identity.\n\nFix: Split at the second modal verb and give the new requirement its own ID.",
+                "markdown": "Each \"shall\" is a separate obligation that needs its own ID, test and status. Two in one statement means two requirements share one identity.\n\n**Fix:** Split at the second modal verb and give the new requirement its own ID.\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ007.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "singularity",
+                "tags": [
+                  "requirements",
+                  "singularity"
+                ]
+              }
+            },
+            {
+              "id": "REQ008",
+              "name": "EscapeClause",
+              "shortDescription": {
+                "text": "escape-clause: Flags escape clauses (if possible, as appropriate, where feasible, best effort) that make a requirement optional."
+              },
+              "fullDescription": {
+                "text": "An escape clause lets the supplier decide whether the requirement applies. \"Shall encrypt backups if possible\" can always be met by deciding it was not possible."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ008.md",
+              "help": {
+                "text": "An escape clause lets the supplier decide whether the requirement applies. \"Shall encrypt backups if possible\" can always be met by deciding it was not possible.\n\nFix: Delete the clause and state the requirement unconditionally, or replace it with the exact condition.",
+                "markdown": "An escape clause lets the supplier decide whether the requirement applies. \"Shall encrypt backups if possible\" can always be met by deciding it was not possible.\n\n**Fix:** Delete the clause and state the requirement unconditionally, or replace it with the exact condition.\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ008.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "verifiability",
+                "tags": [
+                  "requirements",
+                  "verifiability"
+                ]
+              }
+            },
+            {
+              "id": "REQ009",
+              "name": "UniversalQuantifier",
+              "shortDescription": {
+                "text": "universal-quantifier: Flags universal quantifiers (all, always, never, every, any, 100%) that are impossible to verify exhaustively."
+              },
+              "fullDescription": {
+                "text": "\"Always\" and \"all\" claim something about every possible case, which no finite test can show. Bound the set and the time window instead."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ009.md",
+              "help": {
+                "text": "\"Always\" and \"all\" claim something about every possible case, which no finite test can show. Bound the set and the time window instead.\n\nFix: Bound the set (\"all invoices in the current period\") or replace absolutes with a measurable target.",
+                "markdown": "\"Always\" and \"all\" claim something about every possible case, which no finite test can show. Bound the set and the time window instead.\n\n**Fix:** Bound the set (\"all invoices in the current period\") or replace absolutes with a measurable target.\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ009.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "verifiability",
+                "tags": [
+                  "requirements",
+                  "verifiability"
+                ]
+              }
+            },
+            {
+              "id": "REQ010",
+              "name": "NegativeRequirement",
+              "shortDescription": {
+                "text": "negative-requirement: Flags negative requirements (\"shall not\", \"cannot\") that describe what the system must not do."
+              },
+              "fullDescription": {
+                "text": "A negative requirement describes an unbounded set of behaviours that must never happen, which cannot be fully tested. Stating the positive behaviour gives testers something to check."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ010.md",
+              "help": {
+                "text": "A negative requirement describes an unbounded set of behaviours that must never happen, which cannot be fully tested. Stating the positive behaviour gives testers something to check.\n\nFix: Say what the system shall do instead (reject, block, display an error). Keep \"shall not\" only for safety constraints, and disable the rule inline there.",
+                "markdown": "A negative requirement describes an unbounded set of behaviours that must never happen, which cannot be fully tested. Stating the positive behaviour gives testers something to check.\n\n**Fix:** Say what the system shall do instead (reject, block, display an error). Keep \"shall not\" only for safety constraints, and disable the rule inline there.\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ010.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "verifiability",
+                "tags": [
+                  "requirements",
+                  "verifiability"
+                ]
+              }
+            },
+            {
+              "id": "REQ011",
+              "name": "AmbiguousPronoun",
+              "shortDescription": {
+                "text": "ambiguous-pronoun: Flags pronouns (it, they, this) whose referent is unclear."
+              },
+              "fullDescription": {
+                "text": "Requirements are read out of context: in a test case, a Jira ticket or a traceability matrix. A pronoun that points to \"the file\" or \"the archive\" two lines up becomes a guess."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ011.md",
+              "help": {
+                "text": "Requirements are read out of context: in a test case, a Jira ticket or a traceability matrix. A pronoun that points to \"the file\" or \"the archive\" two lines up becomes a guess.\n\nFix: Repeat the noun instead of using the pronoun.",
+                "markdown": "Requirements are read out of context: in a test case, a Jira ticket or a traceability matrix. A pronoun that points to \"the file\" or \"the archive\" two lines up becomes a guess.\n\n**Fix:** Repeat the noun instead of using the pronoun.\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ011.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "clarity",
+                "tags": [
+                  "requirements",
+                  "clarity"
+                ]
+              }
+            },
+            {
+              "id": "REQ012",
+              "name": "ComparativeWithoutBaseline",
+              "shortDescription": {
+                "text": "comparative-without-baseline: Flags comparatives and optimisation goals (faster, better, improved, minimise) with no baseline or target."
+              },
+              "fullDescription": {
+                "text": "\"Faster\" than what, and by how much? Without a baseline and a target, a 1 ms improvement passes and so does nothing at all."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ012.md",
+              "help": {
+                "text": "\"Faster\" than what, and by how much? Without a baseline and a target, a 1 ms improvement passes and so does nothing at all.\n\nFix: Name the baseline (\"than release 3.1\") and the target delta or absolute value.",
+                "markdown": "\"Faster\" than what, and by how much? Without a baseline and a target, a 1 ms improvement passes and so does nothing at all.\n\n**Fix:** Name the baseline (\"than release 3.1\") and the target delta or absolute value.\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ012.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "verifiability",
+                "tags": [
+                  "requirements",
+                  "verifiability"
+                ]
+              }
+            },
+            {
+              "id": "REQ013",
+              "name": "MissingUnit",
+              "shortDescription": {
+                "text": "missing-unit: Flags numeric limits (\"within 2\", \"up to 500\") that have no unit of measure."
+              },
+              "fullDescription": {
+                "text": "\"Within 2\" could be seconds, minutes or business days. A number without a unit is a defect waiting for acceptance testing."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ013.md",
+              "help": {
+                "text": "\"Within 2\" could be seconds, minutes or business days. A number without a unit is a defect waiting for acceptance testing.\n\nFix: Add the unit: ms, seconds, MB, requests per second, attempts, business days.",
+                "markdown": "\"Within 2\" could be seconds, minutes or business days. A number without a unit is a defect waiting for acceptance testing.\n\n**Fix:** Add the unit: ms, seconds, MB, requests per second, attempts, business days.\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ013.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "verifiability",
+                "tags": [
+                  "requirements",
+                  "verifiability"
+                ]
+              }
+            },
+            {
+              "id": "REQ014",
+              "name": "TbdPlaceholder",
+              "shortDescription": {
+                "text": "tbd-placeholder: Flags placeholders (TBD, TBC, TODO, ???, \"to be confirmed\", [insert …]) anywhere in the document."
+              },
+              "fullDescription": {
+                "text": "A placeholder is an open decision. Leaving it in a signed-off spec means the decision will be made by whoever implements it, usually without telling anyone."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ014.md",
+              "help": {
+                "text": "A placeholder is an open decision. Leaving it in a signed-off spec means the decision will be made by whoever implements it, usually without telling anyone.\n\nFix: Resolve the value, or move the item to an \"Open questions\" log with an owner and due date and disable the rule for that section.",
+                "markdown": "A placeholder is an open decision. Leaving it in a signed-off spec means the decision will be made by whoever implements it, usually without telling anyone.\n\n**Fix:** Resolve the value, or move the item to an \"Open questions\" log with an owner and due date and disable the rule for that section.\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ014.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "completeness",
+                "tags": [
+                  "requirements",
+                  "completeness"
+                ]
+              }
+            },
+            {
+              "id": "REQ015",
+              "name": "OpenEndedList",
+              "shortDescription": {
+                "text": "open-ended-list: Flags open-ended lists (etc., and so on, such as, including but not limited to)."
+              },
+              "fullDescription": {
+                "text": "An open-ended list cannot be implemented or tested completely: the reader has to guess what \"etc.\" includes."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ015.md",
+              "help": {
+                "text": "An open-ended list cannot be implemented or tested completely: the reader has to guess what \"etc.\" includes.\n\nFix: List every item, or define the set by a rule (\"any format registered in the format catalogue, see FMT-1\").",
+                "markdown": "An open-ended list cannot be implemented or tested completely: the reader has to guess what \"etc.\" includes.\n\n**Fix:** List every item, or define the set by a rule (\"any format registered in the format catalogue, see FMT-1\").\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ015.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "completeness",
+                "tags": [
+                  "requirements",
+                  "completeness"
+                ]
+              }
+            },
+            {
+              "id": "REQ016",
+              "name": "OptionalityMixing",
+              "shortDescription": {
+                "text": "optionality-mixing: Flags weak modals (should, may, could, might) in normative requirements, especially when mixed with shall/must."
+              },
+              "fullDescription": {
+                "text": "RFC 2119 and ISO 29148 give \"shall\"/\"must\" and \"should\"/\"may\" distinct meanings. Mixing them in one spec without a convention makes it unclear which requirements are mandatory."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ016.md",
+              "help": {
+                "text": "RFC 2119 and ISO 29148 give \"shall\"/\"must\" and \"should\"/\"may\" distinct meanings. Mixing them in one spec without a convention makes it unclear which requirements are mandatory.\n\nFix: Use \"shall\" for mandatory behaviour. Move optional ideas to a separate \"Nice to have\" or \"Guidance\" section.",
+                "markdown": "RFC 2119 and ISO 29148 give \"shall\"/\"must\" and \"should\"/\"may\" distinct meanings. Mixing them in one spec without a convention makes it unclear which requirements are mandatory.\n\n**Fix:** Use \"shall\" for mandatory behaviour. Move optional ideas to a separate \"Nice to have\" or \"Guidance\" section.\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ016.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "clarity",
+                "tags": [
+                  "requirements",
+                  "clarity"
+                ]
+              }
+            },
+            {
+              "id": "REQ017",
+              "name": "LongSentence",
+              "shortDescription": {
+                "text": "long-sentence: Flags sentences longer than a word limit (default 35, strict 25)."
+              },
+              "fullDescription": {
+                "text": "Long sentences usually hide several requirements, conditions and rationale in one place. They are hard to review and harder to test."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ017.md",
+              "help": {
+                "text": "Long sentences usually hide several requirements, conditions and rationale in one place. They are hard to review and harder to test.\n\nFix: Split into one requirement per sentence and move rationale into a separate \"Rationale:\" note.",
+                "markdown": "Long sentences usually hide several requirements, conditions and rationale in one place. They are hard to review and harder to test.\n\n**Fix:** Split into one requirement per sentence and move rationale into a separate \"Rationale:\" note.\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ017.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "clarity",
+                "tags": [
+                  "requirements",
+                  "clarity"
+                ]
+              }
+            },
+            {
+              "id": "REQ018",
+              "name": "MissingAcceptanceCriteria",
+              "shortDescription": {
+                "text": "missing-acceptance-criteria: Flags user stories that have no acceptance criteria or Given/When/Then scenarios."
+              },
+              "fullDescription": {
+                "text": "A story without acceptance criteria has no definition of done. Developers, testers and the product owner will each assume a different one."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ018.md",
+              "help": {
+                "text": "A story without acceptance criteria has no definition of done. Developers, testers and the product owner will each assume a different one.\n\nFix: Add an \"Acceptance criteria:\" list or Given/When/Then scenarios directly under the story.",
+                "markdown": "A story without acceptance criteria has no definition of done. Developers, testers and the product owner will each assume a different one.\n\n**Fix:** Add an \"Acceptance criteria:\" list or Given/When/Then scenarios directly under the story.\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ018.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "stories",
+                "tags": [
+                  "requirements",
+                  "stories"
+                ]
+              }
+            },
+            {
+              "id": "REQ019",
+              "name": "UserStoryFormat",
+              "shortDescription": {
+                "text": "user-story-format: Checks stories follow \"As a <role>, I want <goal>, so that <benefit>\"."
+              },
+              "fullDescription": {
+                "text": "The three parts carry the who, what and why. The \"so that\" clause is the one most often dropped, and it is the one that lets the team find a cheaper solution."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ019.md",
+              "help": {
+                "text": "The three parts carry the who, what and why. The \"so that\" clause is the one most often dropped, and it is the one that lets the team find a cheaper solution.\n\nFix: Rewrite as \"As a <specific role>, I want <capability>, so that <benefit>.\"",
+                "markdown": "The three parts carry the who, what and why. The \"so that\" clause is the one most often dropped, and it is the one that lets the team find a cheaper solution.\n\n**Fix:** Rewrite as \"As a <specific role>, I want <capability>, so that <benefit>.\"\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ019.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "stories",
+                "tags": [
+                  "requirements",
+                  "stories"
+                ]
+              }
+            },
+            {
+              "id": "REQ020",
+              "name": "StoryTooBig",
+              "shortDescription": {
+                "text": "story-too-big: INVEST \"small\" heuristics: too many acceptance criteria or scenarios, too many \"and\"s in the goal, or a very long story."
+              },
+              "fullDescription": {
+                "text": "Big stories hide risk and do not fit in a sprint. Many acceptance criteria or several \"and\"s in the goal usually mean several stories in one."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ020.md",
+              "help": {
+                "text": "Big stories hide risk and do not fit in a sprint. Many acceptance criteria or several \"and\"s in the goal usually mean several stories in one.\n\nFix: Split by workflow step, business rule, data variation, or happy/unhappy path (SPIDR, Lawrence patterns).",
+                "markdown": "Big stories hide risk and do not fit in a sprint. Many acceptance criteria or several \"and\"s in the goal usually mean several stories in one.\n\n**Fix:** Split by workflow step, business rule, data variation, or happy/unhappy path (SPIDR, Lawrence patterns).\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ020.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "stories",
+                "tags": [
+                  "requirements",
+                  "stories"
+                ]
+              }
+            },
+            {
+              "id": "REQ021",
+              "name": "EarsConformance",
+              "shortDescription": {
+                "text": "ears-conformance: Checks \"shall\" statements match an EARS pattern: ubiquitous, event (When), state (While), unwanted (If … then) or optional (Where)."
+              },
+              "fullDescription": {
+                "text": "EARS (Easy Approach to Requirements Syntax, Mavin et al., Rolls-Royce) gives five templates that put the trigger or state first and the system response last. Requirements in these forms are shorter and easier to test, and they leave out fewer conditions."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ021.md",
+              "help": {
+                "text": "EARS (Easy Approach to Requirements Syntax, Mavin et al., Rolls-Royce) gives five templates that put the trigger or state first and the system response last. Requirements in these forms are shorter and easier to test, and they leave out fewer conditions.\n\nFix: Rewrite with a template: \"The <system> shall <response>\", \"When <trigger>, the <system> shall …\", \"While <state>, …\", \"If <condition>, then …\", \"Where <feature>, …\". When the trigger comes after the response, the hint gives a reordered draft.",
+                "markdown": "EARS (Easy Approach to Requirements Syntax, Mavin et al., Rolls-Royce) gives five templates that put the trigger or state first and the system response last. Requirements in these forms are shorter and easier to test, and they leave out fewer conditions.\n\n**Fix:** Rewrite with a template: \"The <system> shall <response>\", \"When <trigger>, the <system> shall …\", \"While <state>, …\", \"If <condition>, then …\", \"Where <feature>, …\". When the trigger comes after the response, the hint gives a reordered draft.\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ021.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "structure",
+                "tags": [
+                  "requirements",
+                  "structure"
+                ]
+              }
+            },
+            {
+              "id": "REQ022",
+              "name": "MissingId",
+              "shortDescription": {
+                "text": "missing-id: Flags requirements without a unique ID (REQ-001, FR-12, NFR-3) in documents that use IDs."
+              },
+              "fullDescription": {
+                "text": "Without IDs, requirements cannot be traced to tests, tickets or change requests, and reviewers cannot refer to them."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ022.md",
+              "help": {
+                "text": "Without IDs, requirements cannot be traced to tests, tickets or change requests, and reviewers cannot refer to them.\n\nFix: Prefix every requirement with a stable ID. Configure the ID format with \"idPattern\" in .reqlintrc.json.",
+                "markdown": "Without IDs, requirements cannot be traced to tests, tickets or change requests, and reviewers cannot refer to them.\n\n**Fix:** Prefix every requirement with a stable ID. Configure the ID format with \"idPattern\" in .reqlintrc.json.\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ022.md)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "traceability",
+                "tags": [
+                  "requirements",
+                  "traceability"
+                ]
+              }
+            },
+            {
+              "id": "REQ023",
+              "name": "DuplicateId",
+              "shortDescription": {
+                "text": "duplicate-id: Flags requirement IDs that are defined more than once across all linted files."
+              },
+              "fullDescription": {
+                "text": "Duplicate IDs break traceability: test results, tickets and change requests end up attached to the wrong requirement."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ023.md",
+              "help": {
+                "text": "Duplicate IDs break traceability: test results, tickets and change requests end up attached to the wrong requirement.\n\nFix: Renumber the later definition. Never reuse IDs, even for deleted requirements.",
+                "markdown": "Duplicate IDs break traceability: test results, tickets and change requests end up attached to the wrong requirement.\n\n**Fix:** Renumber the later definition. Never reuse IDs, even for deleted requirements.\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ023.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "traceability",
+                "tags": [
+                  "requirements",
+                  "traceability"
+                ]
+              }
+            },
+            {
+              "id": "REQ024",
+              "name": "DanglingReference",
+              "shortDescription": {
+                "text": "dangling-reference: Flags references to requirement IDs, numbered sections or #anchors that do not exist."
+              },
+              "fullDescription": {
+                "text": "A reference to a requirement or section that does not exist usually means something was renumbered or deleted, so the referring requirement is now incomplete."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ024.md",
+              "help": {
+                "text": "A reference to a requirement or section that does not exist usually means something was renumbered or deleted, so the referring requirement is now incomplete.\n\nFix: Point the reference at an existing ID or section, or add the missing definition. Lint all related files together so cross-file references resolve.",
+                "markdown": "A reference to a requirement or section that does not exist usually means something was renumbered or deleted, so the referring requirement is now incomplete.\n\n**Fix:** Point the reference at an existing ID or section, or add the missing definition. Lint all related files together so cross-file references resolve.\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ024.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "traceability",
+                "tags": [
+                  "requirements",
+                  "traceability"
+                ]
+              }
+            },
+            {
+              "id": "REQ025",
+              "name": "GherkinStructure",
+              "shortDescription": {
+                "text": "gherkin-structure: Checks Given/When/Then scenarios: steps in order, a When and a Then present, no leading And/But, Background only uses Given."
+              },
+              "fullDescription": {
+                "text": "Given sets up context, When is the single action under test, Then is the observable outcome. Out-of-order or missing steps produce scenarios that test nothing, or several things at once."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ025.md",
+              "help": {
+                "text": "Given sets up context, When is the single action under test, Then is the observable outcome. Out-of-order or missing steps produce scenarios that test nothing, or several things at once.\n\nFix: Order steps Given → When → Then. Split scenarios with several When/Then pairs into separate scenarios.",
+                "markdown": "Given sets up context, When is the single action under test, Then is the observable outcome. Out-of-order or missing steps produce scenarios that test nothing, or several things at once.\n\n**Fix:** Order steps Given → When → Then. Split scenarios with several When/Then pairs into separate scenarios.\n\n[Rule documentation](https://github.com/yashkkapilesh/reqlint/blob/main/docs/rules/REQ025.md)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "structure",
+                "tags": [
+                  "requirements",
+                  "structure"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Repository root"
+          }
+        }
+      },
+      "results": [
+        {
+          "ruleId": "REQ004",
+          "level": "error",
+          "message": {
+            "text": "\"quickly\" has no measurable bound. Replace \"quickly\": state a bound (e.g. \"within 2 seconds\")."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/checkout.feature",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 21,
+                  "endLine": 4,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/checkout.feature:REQ004:4:21"
+          },
+          "ruleIndex": 3
+        },
+        {
+          "ruleId": "REQ025",
+          "level": "error",
+          "message": {
+            "text": "Background may only contain Given steps, found \"When\". Move actions and outcomes into each scenario."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/checkout.feature",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 5,
+                  "endLine": 8,
+                  "endColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/checkout.feature:REQ025:8:5"
+          },
+          "ruleIndex": 24
+        },
+        {
+          "ruleId": "REQ025",
+          "level": "error",
+          "message": {
+            "text": "\"When\" after \"Then\": scenario tests more than one action. Split into one scenario per When/Then pair."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/checkout.feature",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 5,
+                  "endLine": 14,
+                  "endColumn": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/checkout.feature:REQ025:14:5"
+          },
+          "ruleIndex": 24
+        },
+        {
+          "ruleId": "REQ004",
+          "level": "error",
+          "message": {
+            "text": "\"fast\" has no measurable bound. Replace \"fast\": state a bound (e.g. \"within 200 ms at the 95th percentile\")."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/checkout.feature",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 33,
+                  "endLine": 15,
+                  "endColumn": 37
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/checkout.feature:REQ004:15:33"
+          },
+          "ruleIndex": 3
+        },
+        {
+          "ruleId": "REQ025",
+          "level": "error",
+          "message": {
+            "text": "Scenario \"Missing outcome\" has no Then step (no verifiable outcome). Add \"Then <observable outcome>\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/checkout.feature",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 3,
+                  "endLine": 17,
+                  "endColumn": 4
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/checkout.feature:REQ025:17:3"
+          },
+          "ruleIndex": 24
+        },
+        {
+          "ruleId": "REQ025",
+          "level": "error",
+          "message": {
+            "text": "Scenario starts with \"And\". Start with Given (context) or When (action)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/checkout.feature",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 5,
+                  "endLine": 22,
+                  "endColumn": 8
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/checkout.feature:REQ025:22:5"
+          },
+          "ruleIndex": 24
+        },
+        {
+          "ruleId": "REQ018",
+          "level": "error",
+          "message": {
+            "text": "Story SHOP-102 has no acceptance criteria. Add \"Acceptance criteria:\" with 2-6 testable bullets, or Given/When/Then scenarios."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/jira-export.csv",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 25,
+                  "endLine": 7,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/jira-export.csv:REQ018:7:25"
+          },
+          "ruleIndex": 17
+        },
+        {
+          "ruleId": "REQ019",
+          "level": "warning",
+          "message": {
+            "text": "User story is missing its benefit (\"so that …\"). Use \"As a <specific role>, I want <capability>, so that <benefit>.\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/jira-export.csv",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 25,
+                  "endLine": 7,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/jira-export.csv:REQ019:7:25"
+          },
+          "ruleIndex": 18
+        },
+        {
+          "ruleId": "REQ019",
+          "level": "warning",
+          "message": {
+            "text": "Story \"Make search better\" has no \"As a …, I want …, so that …\" statement. Add a statement: \"As a <specific role>, I want <capability>, so that <benefit>.\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/jira-export.csv",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 16,
+                  "endLine": 8,
+                  "endColumn": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/jira-export.csv:REQ019:8:16"
+          },
+          "ruleIndex": 18
+        },
+        {
+          "ruleId": "REQ012",
+          "level": "warning",
+          "message": {
+            "text": "Comparative \"better\" has no baseline. Add the baseline and target, e.g. \"better than release 3.1 by at least 30%\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/jira-export.csv",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 28,
+                  "endLine": 8,
+                  "endColumn": 34
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/jira-export.csv:REQ012:8:28"
+          },
+          "ruleIndex": 11
+        },
+        {
+          "ruleId": "REQ016",
+          "level": "warning",
+          "message": {
+            "text": "\"should\" in a spec that uses \"shall\": is this requirement mandatory?. Use \"shall\" if it is mandatory; otherwise move it to a \"Nice to have\" section."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/jira-export.csv",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 42,
+                  "endLine": 8,
+                  "endColumn": 48
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/jira-export.csv:REQ016:8:42"
+          },
+          "ruleIndex": 15,
+          "fixes": [
+            {
+              "description": {
+                "text": "Deterministic rewrite suggested by reqlint"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "examples/jira-export.csv",
+                    "uriBaseId": "%SRCROOT%"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 8,
+                        "startColumn": 42,
+                        "endLine": 8,
+                        "endColumn": 48
+                      },
+                      "insertedContent": {
+                        "text": "shall"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "REQ012",
+          "level": "warning",
+          "message": {
+            "text": "Comparative \"faster\" has no baseline. Add the baseline and target, e.g. \"faster than release 3.1 by at least 30%\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/jira-export.csv",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 52,
+                  "endLine": 8,
+                  "endColumn": 58
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/jira-export.csv:REQ012:8:52"
+          },
+          "ruleIndex": 11
+        },
+        {
+          "ruleId": "REQ004",
+          "level": "error",
+          "message": {
+            "text": "\"quickly\" has no measurable bound. Replace \"quickly\": state a bound (e.g. \"within 2 seconds\")."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/jira-export.csv",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 96,
+                  "endLine": 8,
+                  "endColumn": 103
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/jira-export.csv:REQ004:8:96"
+          },
+          "ruleIndex": 3
+        },
+        {
+          "ruleId": "REQ007",
+          "level": "error",
+          "message": {
+            "text": "2 modal verbs (\"must\", \"should\") in one requirement. Split into separate requirements, one obligation each, and give each its own ID."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/jira-export.csv",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 120,
+                  "endLine": 8,
+                  "endColumn": 126
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/jira-export.csv:REQ007:8:120"
+          },
+          "ruleIndex": 6
+        },
+        {
+          "ruleId": "REQ016",
+          "level": "warning",
+          "message": {
+            "text": "Mixes mandatory and optional keywords (\"should\" with shall/must) in one requirement. Use \"shall\" if it is mandatory; otherwise move it to a \"Nice to have\" section."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/jira-export.csv",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 120,
+                  "endLine": 8,
+                  "endColumn": 126
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/jira-export.csv:REQ016:8:120"
+          },
+          "ruleIndex": 15,
+          "fixes": [
+            {
+              "description": {
+                "text": "Deterministic rewrite suggested by reqlint"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "examples/jira-export.csv",
+                    "uriBaseId": "%SRCROOT%"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 8,
+                        "startColumn": 120,
+                        "endLine": 8,
+                        "endColumn": 126
+                      },
+                      "insertedContent": {
+                        "text": "shall"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "REQ003",
+          "level": "warning",
+          "message": {
+            "text": "Subjective term \"intuitive\" cannot be tested. Replace \"intuitive\": replace with a usability target (e.g. \"completed in under 3 clicks by 9 of 10 test users\")."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/jira-export.csv",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 130,
+                  "endLine": 8,
+                  "endColumn": 139
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/jira-export.csv:REQ003:8:130"
+          },
+          "ruleIndex": 2
+        },
+        {
+          "ruleId": "REQ015",
+          "level": "warning",
+          "message": {
+            "text": "Open-ended list \"etc\" leaves the scope undefined. \"etc\": list every item explicitly."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/jira-export.csv",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 140,
+                  "endLine": 8,
+                  "endColumn": 143
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/jira-export.csv:REQ015:8:140"
+          },
+          "ruleIndex": 14,
+          "fixes": [
+            {
+              "description": {
+                "text": "Deterministic rewrite suggested by reqlint"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "examples/jira-export.csv",
+                    "uriBaseId": "%SRCROOT%"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 8,
+                        "startColumn": 139,
+                        "endLine": 8,
+                        "endColumn": 143
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "REQ004",
+          "level": "error",
+          "message": {
+            "text": "\"fast\" has no measurable bound. Replace \"fast\": state a bound (e.g. \"within 200 ms at the 95th percentile\")."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/jira-export.csv",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 156,
+                  "endLine": 8,
+                  "endColumn": 160
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/jira-export.csv:REQ004:8:156"
+          },
+          "ruleIndex": 3
+        },
+        {
+          "ruleId": "REQ006",
+          "level": "warning",
+          "message": {
+            "text": "Compound requirement: \"and notify\" joins a second behaviour. Split into two requirements: \"The system shall retry failed payments.\" and \"The system shall notify the customer if necessary.\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/jira-export.csv",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 70,
+                  "endLine": 10,
+                  "endColumn": 80
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/jira-export.csv:REQ006:10:70"
+          },
+          "ruleIndex": 5
+        },
+        {
+          "ruleId": "REQ008",
+          "level": "error",
+          "message": {
+            "text": "Escape clause \"if necessary\" makes the requirement optional. \"if necessary\": delete it and state the triggering condition."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/jira-export.csv",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 94,
+                  "endLine": 10,
+                  "endColumn": 106
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/jira-export.csv:REQ008:10:94"
+          },
+          "ruleIndex": 7,
+          "fixes": [
+            {
+              "description": {
+                "text": "Deterministic rewrite suggested by reqlint"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "examples/jira-export.csv",
+                    "uriBaseId": "%SRCROOT%"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 10,
+                        "startColumn": 93,
+                        "endLine": 10,
+                        "endColumn": 106
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "REQ005",
+          "level": "warning",
+          "message": {
+            "text": "Passive \"shall be logged\" does not name the actor. Name who or what does it, e.g. \"The system shall log retries.\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/jira-export.csv",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 116,
+                  "endLine": 10,
+                  "endColumn": 131
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/jira-export.csv:REQ005:10:116"
+          },
+          "ruleIndex": 4
+        },
+        {
+          "ruleId": "REQ014",
+          "level": "error",
+          "message": {
+            "text": "Placeholder \"TBD\" marks an unresolved decision. Resolve the value now, or track it in an open-questions log with an owner and a due date."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/jira-export.csv",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 27,
+                  "endLine": 14,
+                  "endColumn": 30
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/jira-export.csv:REQ014:14:27"
+          },
+          "ruleIndex": 13
+        },
+        {
+          "ruleId": "REQ005",
+          "level": "warning",
+          "message": {
+            "text": "Passive \"must be applied\" does not name the actor. Name who or what does it, e.g. \"The system must apply the discount to all items within 2.\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/jira-export.csv",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 85,
+                  "endLine": 14,
+                  "endColumn": 100
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/jira-export.csv:REQ005:14:85"
+          },
+          "ruleIndex": 4
+        },
+        {
+          "ruleId": "REQ009",
+          "level": "warning",
+          "message": {
+            "text": "Universal quantifier \"all\" cannot be verified exhaustively. \"all\": bound the set (e.g. \"all invoices in the current billing period\")."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/jira-export.csv",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 104,
+                  "endLine": 14,
+                  "endColumn": 107
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/jira-export.csv:REQ009:14:104"
+          },
+          "ruleIndex": 8
+        },
+        {
+          "ruleId": "REQ013",
+          "level": "warning",
+          "message": {
+            "text": "Number \"2\" after \"within\" has no unit. Add a unit, e.g. \"within 2 seconds\", \"2 MB\", \"2 attempts\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/jira-export.csv",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 121,
+                  "endLine": 14,
+                  "endColumn": 122
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/jira-export.csv:REQ013:14:121"
+          },
+          "ruleIndex": 12
+        },
+        {
+          "ruleId": "REQ014",
+          "level": "error",
+          "message": {
+            "text": "Placeholder \"TBD\" marks an unresolved decision. Resolve the value now, or track it in an open-questions log with an owner and a due date."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 30,
+                  "endLine": 3,
+                  "endColumn": 33
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ014:3:30"
+          },
+          "ruleIndex": 13
+        },
+        {
+          "ruleId": "REQ024",
+          "level": "error",
+          "message": {
+            "text": "Link to missing anchor \"#glossary\". Update the reference to an existing ID/section, or lint the file that defines it in the same run."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 20,
+                  "endLine": 8,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ024:8:20"
+          },
+          "ruleIndex": 23
+        },
+        {
+          "ruleId": "REQ004",
+          "level": "error",
+          "message": {
+            "text": "\"fast\" has no measurable bound. Replace \"fast\": state a bound (e.g. \"within 200 ms at the 95th percentile\")."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 32,
+                  "endLine": 12,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ004:12:32"
+          },
+          "ruleIndex": 3
+        },
+        {
+          "ruleId": "REQ003",
+          "level": "warning",
+          "message": {
+            "text": "Subjective term \"user-friendly\" cannot be tested. Replace \"user-friendly\": replace with an observable criterion (e.g. \"90% of first-time users complete sign-up without help\")."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 41,
+                  "endLine": 12,
+                  "endColumn": 54
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ003:12:41"
+          },
+          "ruleIndex": 2
+        },
+        {
+          "ruleId": "REQ006",
+          "level": "warning",
+          "message": {
+            "text": "Compound requirement: \"and charge\" joins a second behaviour. Split into two requirements: \"The system shall validate the card number.\" and \"The system shall charge the customer.\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 54,
+                  "endLine": 13,
+                  "endColumn": 64
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ006:13:54"
+          },
+          "ruleIndex": 5
+        },
+        {
+          "ruleId": "REQ005",
+          "level": "warning",
+          "message": {
+            "text": "Passive \"shall be generated\" does not name the actor. Name who or what does it, e.g. \"The system shall generate invoices as appropriate.\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 21,
+                  "endLine": 14,
+                  "endColumn": 39
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ005:14:21"
+          },
+          "ruleIndex": 4
+        },
+        {
+          "ruleId": "REQ008",
+          "level": "error",
+          "message": {
+            "text": "Escape clause \"as appropriate\" makes the requirement optional. \"as appropriate\": delete it and state the exact condition."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 40,
+                  "endLine": 14,
+                  "endColumn": 54
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ008:14:40"
+          },
+          "ruleIndex": 7,
+          "fixes": [
+            {
+              "description": {
+                "text": "Deterministic rewrite suggested by reqlint"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "examples/messy-brd.md",
+                    "uriBaseId": "%SRCROOT%"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 14,
+                        "startColumn": 39,
+                        "endLine": 14,
+                        "endColumn": 54
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "REQ015",
+          "level": "warning",
+          "message": {
+            "text": "Open-ended list \"etc\" leaves the scope undefined. \"etc\": list every item explicitly."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 54,
+                  "endLine": 15,
+                  "endColumn": 57
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ015:15:54"
+          },
+          "ruleIndex": 14,
+          "fixes": [
+            {
+              "description": {
+                "text": "Deterministic rewrite suggested by reqlint"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "examples/messy-brd.md",
+                    "uriBaseId": "%SRCROOT%"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 15,
+                        "startColumn": 52,
+                        "endLine": 15,
+                        "endColumn": 57
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "REQ009",
+          "level": "warning",
+          "message": {
+            "text": "Universal quantifier \"always\" cannot be verified exhaustively. \"always\": state the conditions and the verification window."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 29,
+                  "endLine": 16,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ009:16:29"
+          },
+          "ruleIndex": 8
+        },
+        {
+          "ruleId": "REQ009",
+          "level": "warning",
+          "message": {
+            "text": "Universal quantifier \"all\" cannot be verified exhaustively. \"all\": bound the set (e.g. \"all invoices in the current billing period\")."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 65,
+                  "endLine": 16,
+                  "endColumn": 68
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ009:16:65"
+          },
+          "ruleIndex": 8
+        },
+        {
+          "ruleId": "REQ016",
+          "level": "warning",
+          "message": {
+            "text": "Mixes mandatory and optional keywords (\"should\" with shall/must) in one requirement. Use \"shall\" if it is mandatory; otherwise move it to a \"Nice to have\" section."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 23,
+                  "endLine": 17,
+                  "endColumn": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ016:17:23"
+          },
+          "ruleIndex": 15,
+          "fixes": [
+            {
+              "description": {
+                "text": "Deterministic rewrite suggested by reqlint"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "examples/messy-brd.md",
+                    "uriBaseId": "%SRCROOT%"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 17,
+                        "startColumn": 23,
+                        "endLine": 17,
+                        "endColumn": 29
+                      },
+                      "insertedContent": {
+                        "text": "shall"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "REQ007",
+          "level": "error",
+          "message": {
+            "text": "2 modal verbs (\"should\", \"must\") in one requirement. Split into separate requirements, one obligation each, and give each its own ID."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 71,
+                  "endLine": 17,
+                  "endColumn": 75
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ007:17:71"
+          },
+          "ruleIndex": 6
+        },
+        {
+          "ruleId": "REQ021",
+          "level": "warning",
+          "message": {
+            "text": "Trigger \"if …\" comes after the response; EARS puts the condition first. Draft: \"If the user enters a wrong password 5 times, then the system shall lock the account.\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 12,
+                  "endLine": 18,
+                  "endColumn": 90
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ021:18:12"
+          },
+          "ruleIndex": 20,
+          "fixes": [
+            {
+              "description": {
+                "text": "Deterministic rewrite suggested by reqlint"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "examples/messy-brd.md",
+                    "uriBaseId": "%SRCROOT%"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 18,
+                        "startColumn": 12,
+                        "endLine": 18,
+                        "endColumn": 90
+                      },
+                      "insertedContent": {
+                        "text": "If the user enters a wrong password 5 times, then the system shall lock the account."
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "REQ023",
+          "level": "error",
+          "message": {
+            "text": "Duplicate requirement ID \"REQ-003\" (first defined at line 14). Give this requirement the next unused ID."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 3,
+                  "endLine": 19,
+                  "endColumn": 10
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ023:19:3"
+          },
+          "ruleIndex": 22
+        },
+        {
+          "ruleId": "REQ003",
+          "level": "warning",
+          "message": {
+            "text": "Subjective term \"intuitive\" cannot be tested. Replace \"intuitive\": replace with a usability target (e.g. \"completed in under 3 clicks by 9 of 10 test users\")."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 42,
+                  "endLine": 19,
+                  "endColumn": 51
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ003:19:42"
+          },
+          "ruleIndex": 2
+        },
+        {
+          "ruleId": "REQ002",
+          "level": "warning",
+          "message": {
+            "text": "Weasel word \"ideally\" weakens the requirement. \"ideally\": remove it; a requirement is either required or not."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 68,
+                  "endLine": 19,
+                  "endColumn": 75
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ002:19:68"
+          },
+          "ruleIndex": 1,
+          "fixes": [
+            {
+              "description": {
+                "text": "Deterministic rewrite suggested by reqlint"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "examples/messy-brd.md",
+                    "uriBaseId": "%SRCROOT%"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 19,
+                        "startColumn": 67,
+                        "endLine": 19,
+                        "endColumn": 75
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "REQ004",
+          "level": "error",
+          "message": {
+            "text": "\"instantly\" has no measurable bound. Replace \"instantly\": state a bound (e.g. \"within 100 ms\")."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 91,
+                  "endLine": 19,
+                  "endColumn": 100
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ004:19:91"
+          },
+          "ruleIndex": 3
+        },
+        {
+          "ruleId": "REQ022",
+          "level": "warning",
+          "message": {
+            "text": "Requirement has no ID. Prefix it with the next free ID, e.g. \"REQ-042: …\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 3,
+                  "endLine": 20,
+                  "endColumn": 43
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ022:20:3"
+          },
+          "ruleIndex": 21
+        },
+        {
+          "ruleId": "REQ010",
+          "level": "warning",
+          "message": {
+            "text": "Negative requirement \"shall not\" is hard to verify. State the positive behaviour, e.g. \"shall reject …\", \"shall display an error when …\", \"shall lock … after …\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 14,
+                  "endLine": 20,
+                  "endColumn": 23
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ010:20:14"
+          },
+          "ruleIndex": 9
+        },
+        {
+          "ruleId": "REQ013",
+          "level": "warning",
+          "message": {
+            "text": "Number \"30\" after \"every\" has no unit. Add a unit, e.g. \"every 30 seconds\", \"30 MB\", \"30 attempts\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 46,
+                  "endLine": 21,
+                  "endColumn": 48
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ013:21:46"
+          },
+          "ruleIndex": 12
+        },
+        {
+          "ruleId": "REQ007",
+          "level": "error",
+          "message": {
+            "text": "2 modal verbs (\"shall\", \"shall\") in one requirement. Split into separate requirements, one obligation each, and give each its own ID."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 56,
+                  "endLine": 21,
+                  "endColumn": 61
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ007:21:56"
+          },
+          "ruleIndex": 6
+        },
+        {
+          "ruleId": "REQ005",
+          "level": "warning",
+          "message": {
+            "text": "Passive \"shall be encrypted\" does not name the actor. Name who or what does it, e.g. \"The system shall encrypt data if possible, as described in section 7.\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 17,
+                  "endLine": 22,
+                  "endColumn": 35
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ005:22:17"
+          },
+          "ruleIndex": 4
+        },
+        {
+          "ruleId": "REQ008",
+          "level": "error",
+          "message": {
+            "text": "Escape clause \"if possible\" makes the requirement optional. \"if possible\": delete it; state the requirement unconditionally or give the exact condition."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 36,
+                  "endLine": 22,
+                  "endColumn": 47
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ008:22:36"
+          },
+          "ruleIndex": 7,
+          "fixes": [
+            {
+              "description": {
+                "text": "Deterministic rewrite suggested by reqlint"
+              },
+              "artifactChanges": [
+                {
+                  "artifactLocation": {
+                    "uri": "examples/messy-brd.md",
+                    "uriBaseId": "%SRCROOT%"
+                  },
+                  "replacements": [
+                    {
+                      "deletedRegion": {
+                        "startLine": 22,
+                        "startColumn": 36,
+                        "endLine": 22,
+                        "endColumn": 49
+                      },
+                      "insertedContent": {
+                        "text": ""
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "REQ024",
+          "level": "error",
+          "message": {
+            "text": "Reference to missing section 7. Update the reference to an existing ID/section, or lint the file that defines it in the same run."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 65,
+                  "endLine": 22,
+                  "endColumn": 74
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ024:22:65"
+          },
+          "ruleIndex": 23
+        },
+        {
+          "ruleId": "REQ024",
+          "level": "error",
+          "message": {
+            "text": "Reference to undefined requirement \"REQ-042\". Update the reference to an existing ID/section, or lint the file that defines it in the same run."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 36,
+                  "endLine": 23,
+                  "endColumn": 43
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ024:23:36"
+          },
+          "ruleIndex": 23
+        },
+        {
+          "ruleId": "REQ001",
+          "level": "warning",
+          "message": {
+            "text": "Vague term \"robust\" is not verifiable. Replace \"robust\": name the failure it must survive (e.g. \"continues serving reads when one node fails\")."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 53,
+                  "endLine": 23,
+                  "endColumn": 59
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ001:23:53"
+          },
+          "ruleIndex": 0
+        },
+        {
+          "ruleId": "REQ014",
+          "level": "error",
+          "message": {
+            "text": "Placeholder \"TBD\" marks an unresolved decision. Resolve the value now, or track it in an open-questions log with an owner and a due date."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 45,
+                  "endLine": 24,
+                  "endColumn": 48
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ014:24:45"
+          },
+          "ruleIndex": 13
+        },
+        {
+          "ruleId": "REQ004",
+          "level": "error",
+          "message": {
+            "text": "\"highly available\" has no measurable bound. Replace \"highly available\": state the availability target (e.g. \"99.95% monthly\")."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 30,
+                  "endLine": 28,
+                  "endColumn": 46
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ004:28:30"
+          },
+          "ruleIndex": 3
+        },
+        {
+          "ruleId": "REQ001",
+          "level": "warning",
+          "message": {
+            "text": "Vague term \"scalable\" is not verifiable. Replace \"scalable\": state load and growth targets (e.g. \"supports 10,000 concurrent sessions\")."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 51,
+                  "endLine": 28,
+                  "endColumn": 59
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ001:28:51"
+          },
+          "ruleIndex": 0
+        },
+        {
+          "ruleId": "REQ012",
+          "level": "warning",
+          "message": {
+            "text": "Comparative \"faster\" has no baseline. Add the baseline and target, e.g. \"faster than release 3.1 by at least 30%\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 30,
+                  "endLine": 29,
+                  "endColumn": 36
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ012:29:30"
+          },
+          "ruleIndex": 11
+        },
+        {
+          "ruleId": "REQ003",
+          "level": "warning",
+          "message": {
+            "text": "Subjective term \"seamless\" cannot be tested. Replace \"seamless\": state the concrete behaviour (e.g. \"without re-entering credentials\")."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 42,
+                  "endLine": 30,
+                  "endColumn": 50
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ003:30:42"
+          },
+          "ruleIndex": 2
+        },
+        {
+          "ruleId": "REQ001",
+          "level": "warning",
+          "message": {
+            "text": "Vague term \"various\" is not verifiable. Replace \"various\": list the items explicitly."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 69,
+                  "endLine": 30,
+                  "endColumn": 76
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ001:30:69"
+          },
+          "ruleIndex": 0
+        },
+        {
+          "ruleId": "REQ009",
+          "level": "warning",
+          "message": {
+            "text": "Universal quantifier \"every\" cannot be verified exhaustively. \"every\": bound the set."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 152,
+                  "endLine": 30,
+                  "endColumn": 157
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ009:30:152"
+          },
+          "ruleIndex": 8
+        },
+        {
+          "ruleId": "REQ011",
+          "level": "warning",
+          "message": {
+            "text": "Ambiguous pronoun \"their\": the requirement names 3 things it could refer to. Replace \"their\" with the noun it refers to."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 205,
+                  "endLine": 30,
+                  "endColumn": 210
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ011:30:205"
+          },
+          "ruleIndex": 10
+        },
+        {
+          "ruleId": "REQ009",
+          "level": "warning",
+          "message": {
+            "text": "Universal quantifier \"any\" cannot be verified exhaustively. \"any\": bound the set or name the allowed values."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 225,
+                  "endLine": 30,
+                  "endColumn": 228
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ009:30:225"
+          },
+          "ruleIndex": 8
+        },
+        {
+          "ruleId": "REQ018",
+          "level": "error",
+          "message": {
+            "text": "User story has no acceptance criteria. Add \"Acceptance criteria:\" with 2-6 testable bullets, or Given/When/Then scenarios."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 1,
+                  "endLine": 36,
+                  "endColumn": 2
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ018:36:1"
+          },
+          "ruleIndex": 17
+        },
+        {
+          "ruleId": "REQ019",
+          "level": "warning",
+          "message": {
+            "text": "User story is missing its benefit (\"so that …\"). Use \"As a <specific role>, I want <capability>, so that <benefit>.\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 1,
+                  "endLine": 36,
+                  "endColumn": 2
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ019:36:1"
+          },
+          "ruleIndex": 18
+        },
+        {
+          "ruleId": "REQ020",
+          "level": "warning",
+          "message": {
+            "text": "Story looks too big: 2 \"and/or\" in the goal (max 1). Split by workflow step, business rule, data variation or happy/unhappy path, one goal per story."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 1,
+                  "endLine": 40,
+                  "endColumn": 2
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ020:40:1"
+          },
+          "ruleIndex": 19
+        },
+        {
+          "ruleId": "REQ025",
+          "level": "error",
+          "message": {
+            "text": "\"When\" after \"Then\": scenario tests more than one action. Split into one scenario per When/Then pair."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 3,
+                  "endLine": 47,
+                  "endColumn": 7
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ025:47:3"
+          },
+          "ruleIndex": 24
+        },
+        {
+          "ruleId": "REQ018",
+          "level": "error",
+          "message": {
+            "text": "User story has no acceptance criteria. Add \"Acceptance criteria:\" with 2-6 testable bullets, or Given/When/Then scenarios."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 5,
+                  "endLine": 50,
+                  "endColumn": 6
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ018:50:5"
+          },
+          "ruleIndex": 17
+        },
+        {
+          "ruleId": "REQ019",
+          "level": "warning",
+          "message": {
+            "text": "Story \"Story: Notifications\" has no \"As a …, I want …, so that …\" statement. Add a statement: \"As a <specific role>, I want <capability>, so that <benefit>.\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/messy-brd.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 5,
+                  "endLine": 50,
+                  "endColumn": 6
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "reqlintLocation": "examples/messy-brd.md:REQ019:50:5"
+          },
+          "ruleIndex": 18
+        }
+      ]
+    }
+  ]
+}

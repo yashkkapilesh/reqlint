@@ -1,0 +1,70 @@
+{
+  "name": "reqlint",
+  "version": "0.1.0",
+  "description": "ESLint for requirements. Lint user stories, BRDs and specs for vague words, missing acceptance criteria, compound and untestable requirements, with EARS/INCOSE-style rules. CLI, GitHub Action (SARIF) and VS Code extension.",
+  "type": "module",
+  "bin": {
+    "reqlint": "bin/reqlint.js"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./rule-utils": "./src/rule-utils.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "rules/",
+    "docs/rules/",
+    "examples/messy-brd.md",
+    "examples/clean-ears-spec.md",
+    "examples/jira-export.csv",
+    "examples/checkout.feature",
+    "examples/.reqlintrc.json",
+    "action.yml",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "lint": "node scripts/lint.js",
+    "docs": "node scripts/gen-rule-docs.js",
+    "docs:check": "node scripts/gen-rule-docs.js --check",
+    "examples": "node scripts/build-examples.js",
+    "demo": "node bin/reqlint.js --demo",
+    "selfcheck": "node bin/reqlint.js examples/clean-ears-spec.md --max-warnings 0"
+  },
+  "keywords": [
+    "requirements",
+    "linter",
+    "user-stories",
+    "acceptance-criteria",
+    "ears",
+    "incose",
+    "business-analysis",
+    "product-management",
+    "brd",
+    "gherkin",
+    "sarif",
+    "jira"
+  ],
+  "author": "yashkkapilesh",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yashkkapilesh/reqlint.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yashkkapilesh/reqlint/issues"
+  },
+  "homepage": "https://github.com/yashkkapilesh/reqlint#readme",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

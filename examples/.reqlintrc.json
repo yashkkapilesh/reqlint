@@ -1,0 +1,21 @@
+{
+  "extends": "reqlint:recommended",
+  "rules": {
+    "REQ021": "warn",
+    "long-sentence": ["warn", { "maxWords": 30 }],
+    "missing-id": ["error", { "onlyIfDocumentUsesIds": true }],
+    "dangling-reference": ["error", { "ignore": ["JIRA-*"] }]
+  },
+  "words": {
+    "vague": ["snappy", "best-effort"],
+    "subjective": ["delightful"]
+  },
+  "allowWords": ["normal"],
+  "idPattern": "\\b(?:REQ|NFR|PAY|SHOP|US)-\\d+\\b",
+  "ignorePatterns": ["output/**"],
+  "csv": {
+    "summary": ["Summary"],
+    "description": ["Description"],
+    "acceptanceCriteria": ["Acceptance Criteria"]
+  }
+}

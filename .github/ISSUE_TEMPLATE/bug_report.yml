@@ -1,0 +1,40 @@
+name: Bug report
+description: reqlint crashed, or reported something wrong (false positive or false negative)
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the report! Please remove any confidential text from your examples.
+  - type: textarea
+    id: input
+    attributes:
+      label: Input text
+      description: The smallest requirement / story that reproduces the problem.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What reqlint reported
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: reqlint version and Node.js version
+      placeholder: reqlint 0.1.0, Node 20.11
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where
+      options: [CLI, GitHub Action, VS Code extension, Agent Skill, Library API]

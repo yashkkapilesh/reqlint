@@ -1,0 +1,42 @@
+name: New rule proposal
+description: Propose a new requirements-quality rule
+labels: [new-rule]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Rule name (kebab-case)
+      placeholder: implementation-leak
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why it matters
+      description: Link to INCOSE GtWR, ISO 29148, EARS or other guidance if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: bad
+    attributes:
+      label: Bad example(s) that should be flagged
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: good
+    attributes:
+      label: Good example(s) that must NOT be flagged
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: detection
+    attributes:
+      label: Deterministic detection idea
+      description: Regex, word list or counting heuristic. reqlint rules must be deterministic.
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Suggested default severity
+      options: [warn, error, off]

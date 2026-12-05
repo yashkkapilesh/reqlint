@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Lint (syntax, banned APIs, rule docs up to date)
+        run: npm run lint
+      - name: Test
+        run: npm test
+      - name: Dogfood - the clean example spec must stay at 0 errors, 0 warnings (strict)
+        run: node bin/reqlint.js examples/clean-ears-spec.md --no-config --preset strict --max-warnings 0
+      - name: Keyless demo runs
+        run: node bin/reqlint.js --demo > /dev/null
+      - name: Package dry run
+        run: npm pack --dry-run
+
+  vscode-extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 20
+      - name: Sync core and syntax-check the extension
+        working-directory: vscode-extension
+        run: |
+          npm run sync-core
+          node --check extension.js
+          node -e "import('./core/src/index.js').then(async (c) => { const l = await c.createLinter({ useConfigFile: false }); console.log(l.registry.rules.length, 'rules loaded') })"

@@ -1,0 +1,94 @@
+{
+  "name": "reqlint-vscode",
+  "displayName": "reqlint: ESLint for requirements",
+  "description": "Live diagnostics and quick fixes for user stories, BRDs and specs: vague words, missing acceptance criteria, compound requirements, EARS structure.",
+  "version": "0.1.0",
+  "publisher": "yashkkapilesh",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yashkkapilesh/reqlint.git",
+    "directory": "vscode-extension"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "keywords": [
+    "requirements",
+    "user stories",
+    "acceptance criteria",
+    "EARS",
+    "linter"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:markdown",
+    "onLanguage:plaintext",
+    "onLanguage:feature",
+    "onLanguage:gherkin",
+    "onLanguage:csv"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "reqlint.lintActiveFile",
+        "title": "reqlint: Lint active file"
+      },
+      {
+        "command": "reqlint.clearDiagnostics",
+        "title": "reqlint: Clear diagnostics"
+      }
+    ],
+    "configuration": {
+      "title": "reqlint",
+      "properties": {
+        "reqlint.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable reqlint diagnostics."
+        },
+        "reqlint.run": {
+          "type": "string",
+          "enum": [
+            "onType",
+            "onSave"
+          ],
+          "default": "onType",
+          "description": "Lint while typing (debounced) or only on save."
+        },
+        "reqlint.preset": {
+          "type": "string",
+          "enum": [
+            "",
+            "recommended",
+            "strict"
+          ],
+          "default": "",
+          "description": "Override the preset. Empty uses .reqlintrc.json (or recommended)."
+        },
+        "reqlint.languages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "markdown",
+            "plaintext",
+            "feature",
+            "gherkin",
+            "csv"
+          ],
+          "description": "Language IDs to lint."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "sync-core": "node scripts/sync-core.js",
+    "vscode:prepublish": "node scripts/sync-core.js",
+    "package": "node scripts/sync-core.js && npx --yes @vscode/vsce package --no-dependencies"
+  }
+}

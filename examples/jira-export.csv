@@ -1,0 +1,14 @@
+Issue key,Issue Type,Summary,Description,Acceptance Criteria,Priority
+SHOP-101,Story,Guest checkout,"As a guest shopper, I want to check out without an account, so that I can buy without registering.","- The guest can enter an email and delivery address
+- The order confirmation email is sent within 5 minutes
+- Given a guest at checkout
+  When they pay by card
+  Then the order is confirmed",High
+SHOP-102,Story,Wishlist,As a shopper I want to save items to a wishlist.,,Medium
+SHOP-103,Story,Make search better,Search should be faster and more relevant. Results must load quickly and the filters should be intuitive etc.,"Search is fast
+Results are relevant",High
+SHOP-104,Task,Payment retries,The system shall retry failed payments and notify the customer if necessary. Retries shall be logged.,,High
+SHOP-105,Story,Order tracking,"As a returning customer, I want to see the delivery status of my order, so that I know when to expect it.","Given an order that has shipped
+When the customer opens the order page
+Then the page shows the carrier and the tracking number",Low
+SHOP-106,Bug,Coupon codes TBD,Coupon codes are applied inconsistently. The discount must be applied to all items within 2.,,Medium

@@ -1,0 +1,130 @@
+name: 'reqlint: ESLint for requirements'
+description: 'Lint user stories, BRDs and specs (Markdown, Gherkin, Jira CSV). Uploads SARIF so findings show inline on pull requests.'
+author: 'yashkkapilesh'
+branding:
+  icon: 'check-square'
+  color: 'green'
+
+inputs:
+  files:
+    description: 'Files, directories or globs to lint, separated by spaces or newlines. reqlint expands globs itself.'
+    required: false
+    default: 'docs'
+  config:
+    description: 'Path to a .reqlintrc.json (default: auto-discovered from the workspace).'
+    required: false
+    default: ''
+  preset:
+    description: 'Override the preset: recommended or strict.'
+    required: false
+    default: ''
+  max-warnings:
+    description: 'Fail when warnings exceed this number (-1 = unlimited).'
+    required: false
+    default: '-1'
+  annotations:
+    description: 'Print GitHub workflow annotations (true/false).'
+    required: false
+    default: 'true'
+  sarif-file:
+    description: 'Where to write the SARIF report.'
+    required: false
+    default: 'reqlint.sarif'
+  upload-sarif:
+    description: 'Upload SARIF to GitHub code scanning (needs permissions: security-events: write).'
+    required: false
+    default: 'true'
+  badge-file:
+    description: 'Optional path for a shields.io endpoint badge JSON ("0 errors, 0 warnings").'
+    required: false
+    default: ''
+  html-file:
+    description: 'Optional path for a self-contained HTML report.'
+    required: false
+    default: ''
+  step-summary:
+    description: 'Write a Markdown report to the job summary (true/false).'
+    required: false
+    default: 'true'
+  rulesdir:
+    description: 'Optional directory of custom rule modules (JavaScript; only use trusted code from the base branch).'
+    required: false
+    default: ''
+  fail-on-error:
+    description: 'Fail the step when reqlint exits non-zero (true/false).'
+    required: false
+    default: 'true'
+  node-version:
+    description: 'Node.js version to run reqlint with.'
+    required: false
+    default: '20'
+
+outputs:
+  errors:
+    description: 'Number of errors found.'
+    value: ${{ steps.lint.outputs.errors }}
+  warnings:
+    description: 'Number of warnings found.'
+    value: ${{ steps.lint.outputs.warnings }}
+  exit-code:
+    description: 'reqlint exit code (0 clean, 1 lint failures, 2 configuration error).'
+    value: ${{ steps.lint.outputs.exit-code }}
+  sarif-file:
+    description: 'Path of the SARIF report.'
+    value: ${{ inputs.sarif-file }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Run reqlint
+      id: lint
+      shell: bash
+      env:
+        INPUT_FILES: ${{ inputs.files }}
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_PRESET: ${{ inputs.preset }}
+        INPUT_MAX_WARNINGS: ${{ inputs.max-warnings }}
+        INPUT_ANNOTATIONS: ${{ inputs.annotations }}
+        INPUT_SARIF: ${{ inputs.sarif-file }}
+        INPUT_BADGE: ${{ inputs.badge-file }}
+        INPUT_HTML: ${{ inputs.html-file }}
+        INPUT_SUMMARY: ${{ inputs.step-summary }}
+        INPUT_RULESDIR: ${{ inputs.rulesdir }}
+      run: |
+        set -f
+        read -r -d '' -a patterns <<< "$INPUT_FILES" || true
+        args=(--max-warnings "$INPUT_MAX_WARNINGS" --sarif "$INPUT_SARIF" --no-color)
+        if [ "$INPUT_ANNOTATIONS" = "true" ]; then args+=(--format github); fi
+        if [ -n "$INPUT_CONFIG" ]; then args+=(--config "$INPUT_CONFIG"); fi
+        if [ -n "$INPUT_PRESET" ]; then args+=(--preset "$INPUT_PRESET"); fi
+        if [ -n "$INPUT_BADGE" ]; then args+=(--badge "$INPUT_BADGE"); fi
+        if [ -n "$INPUT_HTML" ]; then args+=(--html "$INPUT_HTML"); fi
+        if [ -n "$INPUT_RULESDIR" ]; then args+=(--rulesdir "$INPUT_RULESDIR"); fi
+        summary="${RUNNER_TEMP:-/tmp}/reqlint-summary.md"
+        args+=(--md-report "$summary")
+        set +e
+        node "$GITHUB_ACTION_PATH/bin/reqlint.js" "${args[@]}" -- "${patterns[@]}"
+        code=$?
+        set -e
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        node "$GITHUB_ACTION_PATH/scripts/action-summary.js" "$INPUT_SARIF" >> "$GITHUB_OUTPUT"
+        if [ "$INPUT_SUMMARY" = "true" ] && [ -f "$summary" ]; then cat "$summary" >> "$GITHUB_STEP_SUMMARY"; fi
+
+    - name: Upload SARIF to code scanning
+      if: ${{ always() && inputs.upload-sarif == 'true' && hashFiles(inputs.sarif-file) != '' }}
+      uses: github/codeql-action/upload-sarif@ff0a06e83cb2de871e5a09832bc6a81e7276941f # v3.28.18
+      with:
+        sarif_file: ${{ inputs.sarif-file }}
+        category: reqlint
+
+    - name: Fail on lint errors
+      if: ${{ inputs.fail-on-error == 'true' }}
+      shell: bash
+      env:
+        CODE: ${{ steps.lint.outputs.exit-code }}
+      run: exit "${CODE:-2}"
