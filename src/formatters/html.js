@@ -1,3 +1,4 @@
+import { enhanceHtml } from './presentation.js';
 // Self-contained HTML report with a strict Content-Security-Policy (no scripts).
 // Layout: a highlighter-yellow band with the finding and key figures, the documents
 // drawn as an editor minimap next to the most common rules, then findings per file
@@ -68,7 +69,7 @@ const sevTag = (sev) => `<span class="sev ${sev === 2 ? 'e' : 'w'}">${sev === 2 
 const docsLink = (ruleId) => `${DOCS_BASE}${escapeHtml(String(ruleId))}.md`;
 
 /** @type {import('./index.js').Formatter} */
-export function html(results, ctx) {
+function raw_html(results, ctx) {
   const s = summarize(results);
   const h = headline(s, results);
   /** @type {Map<string, string>} */
@@ -340,3 +341,5 @@ td.ln{padding:0 0 4px;width:auto}td.rule{width:auto;margin-top:8px;display:flex;
 table.rules tr{display:grid;grid-template-columns:1fr auto auto;gap:4px 16px}table.rules td:nth-child(2){grid-column:1/-1;order:5;font-size:13px;color:var(--ink2)}table.rules td{padding:0}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 `;
+
+export function html(...args) { return enhanceHtml(raw_html(...args)); }
