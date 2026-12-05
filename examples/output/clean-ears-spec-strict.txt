@@ -1,2 +1,4 @@
 
-✔ reqlint: 0 errors, 0 warnings across 1 file
+✔ 0 errors, 0 warnings in 1 file
+  10 requirements, 1 user story, 1 acceptance criterion and 1 scenario passed
+  every enabled rule.

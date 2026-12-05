@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- reqlint icon: a requirements page drawn as an editor minimap, one line marked as an error, one as a warning -->
+  <rect width="128" height="128" rx="22" fill="#FFE45C"/>
+  <rect x="20" y="16" width="88" height="96" fill="#FFFFFF"/>
+  <rect x="45" y="44" width="43" height="16" fill="#E5484D"/>
+  <rect x="27" y="72" width="35" height="16" fill="#F5A524"/>
+  <rect x="97" y="44" width="5" height="16" fill="#E5484D"/>
+  <rect x="97" y="72" width="5" height="16" fill="#F5A524"/>
+  <rect x="30" y="25" width="42" height="7" fill="#111111"/>
+  <g fill="#7A7A7A">
+    <rect x="30" y="38" width="20" height="5"/><rect x="54" y="38" width="30" height="5"/>
+    <rect x="30" y="49.5" width="12" height="5"/><rect x="48" y="49.5" width="16" height="5"/><rect x="68" y="49.5" width="17" height="5"/>
+    <rect x="30" y="64" width="26" height="5"/><rect x="60" y="64" width="22" height="5"/>
+    <rect x="30" y="77.5" width="12" height="5"/><rect x="46" y="77.5" width="13" height="5"/><rect x="65" y="77.5" width="18" height="5"/>
+    <rect x="30" y="94" width="20" height="5"/><rect x="54" y="94" width="14" height="5"/>
+  </g>
+</svg>

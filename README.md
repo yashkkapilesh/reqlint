@@ -2,18 +2,16 @@
 
 **ESLint for requirements.** For BAs, POs and anyone else who writes user stories, BRDs and specs. reqlint catches vague words ("fast", "user-friendly"), missing acceptance criteria, compound stories and untestable "shall"s before they reach a sprint, and it runs in CI like any other linter.
 
+![reqlint share card: 66 problems in 3 of 4 files, with a minimap of each document marking errors and warnings](examples/output/card.svg)
+
 [![CI](https://github.com/yashkkapilesh/reqlint/actions/workflows/ci.yml/badge.svg)](https://github.com/yashkkapilesh/reqlint/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![reqlint](https://img.shields.io/badge/reqlint-0%20errors%2C%200%20warnings-brightgreen)](examples/clean-ears-spec.md)
+[![reqlint](https://img.shields.io/badge/reqlint-0%20errors%2C%200%20warnings-1F9D55?labelColor=111111)](examples/clean-ears-spec.md)
 
 ## What's New
 
 **v0.1.0 (2026-12-05): first release.** 25 deterministic rules (EARS / INCOSE style), Markdown + Gherkin + Jira CSV input, stylish/JSON/SARIF/Markdown/GitHub/HTML/SVG output, a GitHub Action that puts findings inline on PRs, a VS Code extension with quick fixes, and an Agent Skill. See the [CHANGELOG](CHANGELOG.md).
-
-![reqlint demo](docs/demo.gif)
-
-<sub>Demo GIF placeholder. Record it with [vhs](https://github.com/charmbracelet/vhs): `vhs docs/demo.tape`.</sub>
 
 ## Quickstart
 
@@ -46,45 +44,64 @@ This lints the bundled [messy BRD](examples/messy-brd.md), [Jira CSV export](exa
 
 ## Sample output
 
-Real output of `npx reqlint examples/messy-brd.md --fix-suggestions` (excerpt):
+Real output of `npx reqlint examples/messy-brd.md --fix-suggestions` (excerpt). Columns line up across files, everything fits in 80 columns, and colour is used only for `error` and `warning` (`NO_COLOR` turns it off):
 
 ```text
-examples/messy-brd.md
-  3:30    error    Placeholder "TBD" marks an unresolved decision                                       REQ014 tbd-placeholder
-  8:20    error    Link to missing anchor "#glossary"                                                   REQ024 dangling-reference
-  12:32   error    "fast" has no measurable bound                                                       REQ004 unmeasurable-performance
-          hint     Replace "fast": state a bound (e.g. "within 200 ms at the 95th percentile").
-  12:41   warning  Subjective term "user-friendly" cannot be tested                                     REQ003 subjective-terms
-  13:54   warning  Compound requirement: "and charge" joins a second behaviour                          REQ006 compound-requirement
-          hint     Split into two requirements: "The system shall validate the card number." and "The system shall charge the customer."
-  14:21   warning  Passive "shall be generated" does not name the actor                                 REQ005 passive-no-actor
-          hint     Name who or what does it, e.g. "The system shall generate invoices as appropriate."
-  14:40   error    Escape clause "as appropriate" makes the requirement optional                        REQ008 escape-clause
-  17:71   error    2 modal verbs ("should", "must") in one requirement                                  REQ007 multiple-shall
-  18:12   warning  Trigger "if …" comes after the response; EARS puts the condition first               REQ021 ears-conformance
-          hint     Draft: "If the user enters a wrong password 5 times, then the system shall lock the account."
-  19:3    error    Duplicate requirement ID "REQ-003" (first defined at line 14)                        REQ023 duplicate-id
+examples/messy-brd.md                                     16 errors, 25 warnings
+  3:30    error    Placeholder "TBD" marks an unresolved decision         REQ014
+          hint     Resolve the value now, or track it in an open-questions log
+                   with an owner and a due date.
+  8:20    error    Link to missing anchor "#glossary"                     REQ024
+          hint     Update the reference to an existing ID/section, or lint the
+                   file that defines it in the same run.
+  12:32   error    "fast" has no measurable bound                         REQ004
+          hint     Replace "fast": state a bound (e.g. "within 200 ms at the
+                   95th percentile").
+  12:41   warning  Subjective term "user-friendly" cannot be tested       REQ003
+          hint     Replace "user-friendly": replace with an observable criterion
+                   (e.g. "90% of first-time users complete sign-up without
+                   help").
+  13:54   warning  Compound requirement: "and charge" joins a second      REQ006
+                   behaviour
+          hint     Split into two requirements: "The system shall validate the
+                   card number." and "The system shall charge the customer."
+  14:21   warning  Passive "shall be generated" does not name the actor   REQ005
+          hint     Name who or what does it, e.g. "The system shall generate
+                   invoices as appropriate."
+  14:40   error    Escape clause "as appropriate" makes the requirement   REQ008
+                   optional
   ...
 
-  Draft rewrites (deterministic, review before applying):
-  line 18 - - REQ-007: The system shall lock the account if the user enters a wrong password 5 times.
-          + - REQ-007: If the user enters a wrong password 5 times, then the system shall lock the account.
-  line 22 - - REQ-009: Data shall be encrypted if possible, as described in section 7.
-          + - REQ-009: Data shall be encrypted as described in section 7.
+  Draft rewrites (deterministic, review before applying)
+  line 18  - - REQ-007: The system shall lock the account if the user enters a
+             wrong password 5 times.
+           + - REQ-007: If the user enters a wrong password 5 times, then the
+             system shall lock the account.
+  line 22  - - REQ-009: Data shall be encrypted if possible, as described in
+             section 7.
+           + - REQ-009: Data shall be encrypted as described in section 7.
 
 ✖ 41 problems (16 errors, 25 warnings)
+
+  Most common
+    4  REQ009  universal-quantifier
+    3  REQ001  vague-adjective
+    3  REQ003  subjective-terms
+    3  REQ004  unmeasurable-performance
+    3  REQ024  dangling-reference
 ```
 
 And the [clean EARS spec](examples/clean-ears-spec.md), even under `--preset strict`:
 
 ```text
-✔ reqlint: 0 errors, 0 warnings across 1 file
+✔ 0 errors, 0 warnings in 1 file
+  10 requirements, 1 user story, 1 acceptance criterion and 1 scenario passed
+  every enabled rule.
 ```
 
-<p>
-<img src="docs/images/card.png" alt="reqlint SVG share card" width="420">
-<img src="docs/images/report.png" alt="reqlint HTML report" width="420">
-</p>
+The HTML report (`--html`) leads with the finding, draws every document as an editor minimap with the problems highlighted, ranks the rules that fired, then lists each finding with the flagged words marked and the fix in plain words. Open the [example report](examples/output/report.html).
+
+![reqlint HTML report: a yellow band with the finding and key figures, then a minimap of each document next to the most common rules](docs/images/report.png)
 
 ## Why not ChatPRD, Copilot, or "just ask an LLM"?
 
@@ -202,7 +219,7 @@ Exit codes follow ESLint: `0` = no errors and warnings within budget, `1` = lint
 `--badge` writes a [shields.io endpoint](https://shields.io/badges/endpoint-badge) JSON file:
 
 ```json
-{"schemaVersion":1,"label":"reqlint","message":"0 errors, 0 warnings","color":"brightgreen"}
+{"schemaVersion":1,"label":"reqlint","message":"0 errors, 0 warnings","color":"1F9D55","labelColor":"111111"}
 ```
 
 Commit it, or publish it from CI, and add the badge to your spec repo:
@@ -211,7 +228,7 @@ Commit it, or publish it from CI, and add the badge to your spec repo:
 ![reqlint](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/<you>/<repo>/main/reqlint-badge.json)
 ```
 
-reqlint also prints a static badge URL, e.g. `https://img.shields.io/badge/reqlint-0%20errors%2C%200%20warnings-brightgreen`.
+The badge uses the reqlint palette: an ink label, then green (`1F9D55`) when clean, amber (`F5A524`) for warnings only and red (`E5484D`) for errors. reqlint also prints a static badge URL, e.g. `https://img.shields.io/badge/reqlint-0%20errors%2C%200%20warnings-1F9D55?labelColor=111111`.
 
 ## GitHub Action
 
@@ -274,7 +291,7 @@ console.log(getFormatter('sarif')([result], { cwd: process.cwd(), version: '0.1.
   - `OLLAMA_HOST` + `OLLAMA_MODEL` for fully local models
 
   reqlint prints how many lines it is sending and to which host before it sends them. Results are labelled *AI-generated, NOT deterministic*. Keys are read from the environment only and never logged or written. HTTPS is required for remote endpoints, and requests time out after 30 seconds.
-- Reports are self-contained. HTML uses a strict Content-Security-Policy and contains no scripts, and the SVG card uses no external fonts or images. See [SECURITY.md](SECURITY.md).
+- Reports are self-contained. HTML uses a strict Content-Security-Policy and contains no scripts; the HTML report and the 1200×630 SVG card embed their fonts and load nothing from the network. See [SECURITY.md](SECURITY.md).
 
 ## Roadmap
 
@@ -288,7 +305,7 @@ console.log(getFormatter('sarif')([result], { cwd: process.cwd(), version: '0.1.
 
 ## Contributing
 
-Rules are plugins: one file in `rules/` exporting `meta` (with bad/good examples, which are tested automatically) and `check()`. See [CONTRIBUTING.md](CONTRIBUTING.md) to add a rule, word list or input format, and the [example custom rule](examples/custom-rules/no-internal-jargon.js) for company-specific checks loaded with `--rulesdir`. Please read the [Code of Conduct](CODE_OF_CONDUCT.md).
+Rules are plugins: one file in `rules/` exporting `meta` (with bad/good examples, which are tested automatically) and `check()`. See [CONTRIBUTING.md](CONTRIBUTING.md) to add a rule, word list or input format, and the [example custom rule](examples/custom-rules/no-internal-jargon.js) for company-specific checks loaded with `--rulesdir`. To record a terminal demo, run [vhs](https://github.com/charmbracelet/vhs) on [`docs/demo.tape`](docs/demo.tape). After changing a formatter, run `npm run examples` to regenerate `examples/output/`. Please read the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Part of the PM tools family
 
@@ -310,3 +327,5 @@ If reqlint saves you a review cycle, please consider giving it a star. It helps 
 ## License
 
 [MIT](LICENSE) © 2026 yashkkapilesh
+
+The HTML report and SVG card embed [Schibsted Grotesk](src/assets/fonts/OFL-SchibstedGrotesk.txt) and [JetBrains Mono](src/assets/fonts/OFL-JetBrainsMono.txt) (subset WOFF2 in `src/assets/fonts/`), both under the SIL Open Font License 1.1.

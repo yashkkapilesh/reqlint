@@ -1,7 +1,12 @@
 {
   "name": "reqlint-vscode",
   "displayName": "reqlint: ESLint for requirements",
-  "description": "Live diagnostics and quick fixes for user stories, BRDs and specs: vague words, missing acceptance criteria, compound requirements, EARS structure.",
+  "description": "Live diagnostics and quick fixes for user stories, BRDs and specs: vague words, missing acceptance criteria, compound requirements and EARS structure.",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#FFE45C",
+    "theme": "light"
+  },
   "version": "0.1.0",
   "publisher": "yashkkapilesh",
   "license": "MIT",
@@ -35,11 +40,13 @@
     "commands": [
       {
         "command": "reqlint.lintActiveFile",
-        "title": "reqlint: Lint active file"
+        "title": "Lint active file",
+        "category": "reqlint"
       },
       {
         "command": "reqlint.clearDiagnostics",
-        "title": "reqlint: Clear diagnostics"
+        "title": "Clear diagnostics",
+        "category": "reqlint"
       }
     ],
     "configuration": {
@@ -48,7 +55,7 @@
         "reqlint.enable": {
           "type": "boolean",
           "default": true,
-          "description": "Enable reqlint diagnostics."
+          "description": "Show reqlint diagnostics."
         },
         "reqlint.run": {
           "type": "string",
@@ -57,7 +64,11 @@
             "onSave"
           ],
           "default": "onType",
-          "description": "Lint while typing (debounced) or only on save."
+          "description": "When to lint.",
+          "enumDescriptions": [
+            "Lint as you type, 300 ms after you stop.",
+            "Lint only when the file is saved."
+          ]
         },
         "reqlint.preset": {
           "type": "string",
@@ -67,7 +78,12 @@
             "strict"
           ],
           "default": "",
-          "description": "Override the preset. Empty uses .reqlintrc.json (or recommended)."
+          "description": "Preset to use. Leave empty to follow .reqlintrc.json.",
+          "enumDescriptions": [
+            "Use the nearest .reqlintrc.json, or recommended when there is none.",
+            "The recommended preset.",
+            "The strict preset: more rules, tighter limits."
+          ]
         },
         "reqlint.languages": {
           "type": "array",
@@ -81,7 +97,7 @@
             "gherkin",
             "csv"
           ],
-          "description": "Language IDs to lint."
+          "description": "Language IDs reqlint lints."
         }
       }
     }
@@ -89,6 +105,7 @@
   "scripts": {
     "sync-core": "node scripts/sync-core.js",
     "vscode:prepublish": "node scripts/sync-core.js",
-    "package": "node scripts/sync-core.js && npx --yes @vscode/vsce package --no-dependencies"
+    "package": "node scripts/sync-core.js && npx --yes @vscode/vsce package --no-dependencies",
+    "icon": "node scripts/render-icon.cjs"
   }
 }

@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createLinter } from '../src/index.js';
+import { formatRows } from '../src/formatters/stylish.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const check = process.argv.includes('--check');
@@ -36,7 +37,7 @@ for (const rule of linter.registry.rules) {
   const example = (/** @type {string} */ text) => {
     const res = linter.lintText(text, 'example.md');
     const hits = res.messages.filter((x) => x.ruleId === m.id);
-    return hits.map((h) => `${h.line}:${h.column}  ${h.severity === 2 ? 'error' : 'warning'}  ${h.message}  ${m.id}${h.hint ? `\n     hint: ${h.hint}` : ''}`).join('\n');
+    return formatRows(hits, { hints: true }).join('\n');
   };
   const bad = m.docs.bad
     .map((b) => `\`\`\`\`markdown\n${b}\n\`\`\`\`\n\nreqlint output:\n\n\`\`\`text\n${example(b)}\n\`\`\``)

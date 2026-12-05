@@ -20,7 +20,8 @@ test('exit 0 on a clean spec, 1 on errors', async () => {
   assert.equal((await cli(['--no-config', 'examples/clean-ears-spec.md'])).code, 0);
   const messy = await cli(['--no-config', 'examples/messy-brd.md']);
   assert.equal(messy.code, 1);
-  assert.match(messy.out, /REQ004 unmeasurable-performance/);
+  assert.match(messy.out, /12:32 +error +"fast" has no measurable bound +REQ004\n/);
+  assert.match(messy.out, /Most common\n {4}4 {2}REQ009 {2}universal-quantifier/);
 });
 
 test('--max-warnings gates on warnings only', async () => {
@@ -57,7 +58,8 @@ test('side outputs: --html --svg --sarif --badge', async () => {
   for (const f of ['out.json', 'reqlint-report.html', 'card.svg', 'reqlint.sarif', 'b.json']) assert.ok(existsSync(join(dir, f)), f);
   const badge = JSON.parse(readFileSync(join(dir, 'b.json'), 'utf8'));
   assert.equal(badge.schemaVersion, 1);
-  assert.equal(badge.color, 'red');
+  assert.equal(badge.color, 'E5484D');
+  assert.equal(badge.labelColor, '111111');
   assert.match(r.err, /img\.shields\.io\/badge\/reqlint-/);
 });
 
@@ -79,7 +81,7 @@ test('--list-rules and --print-config', async () => {
 test('--fix-suggestions prints draft rewrites', async () => {
   const r = await cli(['--no-config', 'examples/messy-brd.md', '--fix-suggestions']);
   assert.match(r.out, /Draft rewrites/);
-  assert.match(r.out, /\+ - REQ-007: If the user enters a wrong password 5 times, then the system shall lock the account\./);
+  assert.match(r.out.replace(/\s+/g, ' '), /\+ - REQ-007: If the user enters a wrong password 5 times, then the system shall lock the account\./);
 });
 
 test('--llm without a provider fails clearly and sends nothing', async () => {

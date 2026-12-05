@@ -1,160 +1,249 @@
 
-examples/checkout.feature
-  4:21   error    "quickly" has no measurable bound                                    REQ004 unmeasurable-performance
-         hint     Replace "quickly": state a bound (e.g. "within 2 seconds").
-  8:5    error    Background may only contain Given steps, found "When"                REQ025 gherkin-structure
-         hint     Move actions and outcomes into each scenario.
-  14:5   error    "When" after "Then": scenario tests more than one action             REQ025 gherkin-structure
-         hint     Split into one scenario per When/Then pair.
-  15:33  error    "fast" has no measurable bound                                       REQ004 unmeasurable-performance
-         hint     Replace "fast": state a bound (e.g. "within 200 ms at the 95th percentile").
-  17:3   error    Scenario "Missing outcome" has no Then step (no verifiable outcome)  REQ025 gherkin-structure
-         hint     Add "Then <observable outcome>".
-  22:5   error    Scenario starts with "And"                                           REQ025 gherkin-structure
-         hint     Start with Given (context) or When (action).
-
-examples/jira-export.csv
-  7:25    error    Story SHOP-102 has no acceptance criteria                                            REQ018 missing-acceptance-criteria
-          hint     Add "Acceptance criteria:" with 2-6 testable bullets, or Given/When/Then scenarios.
-  7:25    warning  User story is missing its benefit ("so that …")                                      REQ019 user-story-format
-          hint     Use "As a <specific role>, I want <capability>, so that <benefit>."
-  8:16    warning  Story "Make search better" has no "As a …, I want …, so that …" statement            REQ019 user-story-format
-          hint     Add a statement: "As a <specific role>, I want <capability>, so that <benefit>."
-  8:28    warning  Comparative "better" has no baseline                                                 REQ012 comparative-without-baseline
-          hint     Add the baseline and target, e.g. "better than release 3.1 by at least 30%".
-  8:42    warning  "should" in a spec that uses "shall": is this requirement mandatory?                 REQ016 optionality-mixing
-          hint     Use "shall" if it is mandatory; otherwise move it to a "Nice to have" section.
-  8:52    warning  Comparative "faster" has no baseline                                                 REQ012 comparative-without-baseline
-          hint     Add the baseline and target, e.g. "faster than release 3.1 by at least 30%".
-  8:96    error    "quickly" has no measurable bound                                                    REQ004 unmeasurable-performance
+examples/checkout.feature                                   6 errors, 0 warnings
+  4:21    error    "quickly" has no measurable bound                      REQ004
           hint     Replace "quickly": state a bound (e.g. "within 2 seconds").
-  8:120   error    2 modal verbs ("must", "should") in one requirement                                  REQ007 multiple-shall
-          hint     Split into separate requirements, one obligation each, and give each its own ID.
-  8:120   warning  Mixes mandatory and optional keywords ("should" with shall/must) in one requirement  REQ016 optionality-mixing
-          hint     Use "shall" if it is mandatory; otherwise move it to a "Nice to have" section.
-  8:130   warning  Subjective term "intuitive" cannot be tested                                         REQ003 subjective-terms
-          hint     Replace "intuitive": replace with a usability target (e.g. "completed in under 3 clicks by 9 of 10 test users").
-  8:140   warning  Open-ended list "etc" leaves the scope undefined                                     REQ015 open-ended-list
+  8:5     error    Background may only contain Given steps, found "When"  REQ025
+          hint     Move actions and outcomes into each scenario.
+  14:5    error    "When" after "Then": scenario tests more than one      REQ025
+                   action
+          hint     Split into one scenario per When/Then pair.
+  15:33   error    "fast" has no measurable bound                         REQ004
+          hint     Replace "fast": state a bound (e.g. "within 200 ms at the
+                   95th percentile").
+  17:3    error    Scenario "Missing outcome" has no Then step (no        REQ025
+                   verifiable outcome)
+          hint     Add "Then <observable outcome>".
+  22:5    error    Scenario starts with "And"                             REQ025
+          hint     Start with Given (context) or When (action).
+
+examples/jira-export.csv                                   6 errors, 13 warnings
+  7:25    error    Story SHOP-102 has no acceptance criteria              REQ018
+          hint     Add "Acceptance criteria:" with 2-6 testable bullets, or
+                   Given/When/Then scenarios.
+  7:25    warning  User story is missing its benefit ("so that …")        REQ019
+          hint     Use "As a <specific role>, I want <capability>, so that
+                   <benefit>."
+  8:16    warning  Story "Make search better" has no "As a …, I want …,   REQ019
+                   so that …" statement
+          hint     Add a statement: "As a <specific role>, I want <capability>,
+                   so that <benefit>."
+  8:28    warning  Comparative "better" has no baseline                   REQ012
+          hint     Add the baseline and target, e.g. "better than release 3.1 by
+                   at least 30%".
+  8:42    warning  "should" in a spec that uses "shall": is this          REQ016
+                   requirement mandatory?
+          hint     Use "shall" if it is mandatory; otherwise move it to a "Nice
+                   to have" section.
+  8:52    warning  Comparative "faster" has no baseline                   REQ012
+          hint     Add the baseline and target, e.g. "faster than release 3.1 by
+                   at least 30%".
+  8:96    error    "quickly" has no measurable bound                      REQ004
+          hint     Replace "quickly": state a bound (e.g. "within 2 seconds").
+  8:120   error    2 modal verbs ("must", "should") in one requirement    REQ007
+          hint     Split into separate requirements, one obligation each, and
+                   give each its own ID.
+  8:120   warning  Mixes mandatory and optional keywords ("should" with   REQ016
+                   shall/must) in one requirement
+          hint     Use "shall" if it is mandatory; otherwise move it to a "Nice
+                   to have" section.
+  8:130   warning  Subjective term "intuitive" cannot be tested           REQ003
+          hint     Replace "intuitive": replace with a usability target (e.g.
+                   "completed in under 3 clicks by 9 of 10 test users").
+  8:140   warning  Open-ended list "etc" leaves the scope undefined       REQ015
           hint     "etc": list every item explicitly.
-  8:156   error    "fast" has no measurable bound                                                       REQ004 unmeasurable-performance
-          hint     Replace "fast": state a bound (e.g. "within 200 ms at the 95th percentile").
-  10:70   warning  Compound requirement: "and notify" joins a second behaviour                          REQ006 compound-requirement
-          hint     Split into two requirements: "The system shall retry failed payments." and "The system shall notify the customer if necessary."
-  10:94   error    Escape clause "if necessary" makes the requirement optional                          REQ008 escape-clause
+  8:156   error    "fast" has no measurable bound                         REQ004
+          hint     Replace "fast": state a bound (e.g. "within 200 ms at the
+                   95th percentile").
+  10:70   warning  Compound requirement: "and notify" joins a second      REQ006
+                   behaviour
+          hint     Split into two requirements: "The system shall retry failed
+                   payments." and "The system shall notify the customer if
+                   necessary."
+  10:94   error    Escape clause "if necessary" makes the requirement     REQ008
+                   optional
           hint     "if necessary": delete it and state the triggering condition.
-  10:116  warning  Passive "shall be logged" does not name the actor                                    REQ005 passive-no-actor
-          hint     Name who or what does it, e.g. "The system shall log retries."
-  14:27   error    Placeholder "TBD" marks an unresolved decision                                       REQ014 tbd-placeholder
-          hint     Resolve the value now, or track it in an open-questions log with an owner and a due date.
-  14:85   warning  Passive "must be applied" does not name the actor                                    REQ005 passive-no-actor
-          hint     Name who or what does it, e.g. "The system must apply the discount to all items within 2."
-  14:104  warning  Universal quantifier "all" cannot be verified exhaustively                           REQ009 universal-quantifier
-          hint     "all": bound the set (e.g. "all invoices in the current billing period").
-  14:121  warning  Number "2" after "within" has no unit                                                REQ013 missing-unit
+  10:116  warning  Passive "shall be logged" does not name the actor      REQ005
+          hint     Name who or what does it, e.g. "The system shall log
+                   retries."
+  14:27   error    Placeholder "TBD" marks an unresolved decision         REQ014
+          hint     Resolve the value now, or track it in an open-questions log
+                   with an owner and a due date.
+  14:85   warning  Passive "must be applied" does not name the actor      REQ005
+          hint     Name who or what does it, e.g. "The system must apply the
+                   discount to all items within 2."
+  14:104  warning  Universal quantifier "all" cannot be verified          REQ009
+                   exhaustively
+          hint     "all": bound the set (e.g. "all invoices in the current
+                   billing period").
+  14:121  warning  Number "2" after "within" has no unit                  REQ013
           hint     Add a unit, e.g. "within 2 seconds", "2 MB", "2 attempts".
 
-  Draft rewrites (deterministic, review before applying):
-  line 8 - SHOP-103,Story,Make search better,Search should be faster and more relevant. Results must load quickly and the filters should be intuitive etc.,"Search is fast
-         + SHOP-103,Story,Make search better,Search shall be faster and more relevant. Results must load quickly and the filters shall be intuitive.,"Search is fast
-  line 10 - SHOP-104,Task,Payment retries,The system shall retry failed payments and notify the customer if necessary. Retries shall be logged.,,High
-          + SHOP-104,Task,Payment retries,The system shall retry failed payments and notify the customer. Retries shall be logged.,,High
+  Draft rewrites (deterministic, review before applying)
+  line  8  - SHOP-103,Story,Make search better,Search should be faster and more
+             relevant. Results must load quickly and the filters should be
+             intuitive etc.,"Search is fast
+           + SHOP-103,Story,Make search better,Search shall be faster and more
+             relevant. Results must load quickly and the filters shall be
+             intuitive.,"Search is fast
+  line 10  - SHOP-104,Task,Payment retries,The system shall retry failed
+             payments and notify the customer if necessary. Retries shall be
+             logged.,,High
+           + SHOP-104,Task,Payment retries,The system shall retry failed
+             payments and notify the customer. Retries shall be logged.,,High
 
-examples/messy-brd.md
-  3:30    error    Placeholder "TBD" marks an unresolved decision                                       REQ014 tbd-placeholder
-          hint     Resolve the value now, or track it in an open-questions log with an owner and a due date.
-  8:20    error    Link to missing anchor "#glossary"                                                   REQ024 dangling-reference
-          hint     Update the reference to an existing ID/section, or lint the file that defines it in the same run.
-  12:32   error    "fast" has no measurable bound                                                       REQ004 unmeasurable-performance
-          hint     Replace "fast": state a bound (e.g. "within 200 ms at the 95th percentile").
-  12:41   warning  Subjective term "user-friendly" cannot be tested                                     REQ003 subjective-terms
-          hint     Replace "user-friendly": replace with an observable criterion (e.g. "90% of first-time users complete sign-up without help").
-  13:54   warning  Compound requirement: "and charge" joins a second behaviour                          REQ006 compound-requirement
-          hint     Split into two requirements: "The system shall validate the card number." and "The system shall charge the customer."
-  14:21   warning  Passive "shall be generated" does not name the actor                                 REQ005 passive-no-actor
-          hint     Name who or what does it, e.g. "The system shall generate invoices as appropriate."
-  14:40   error    Escape clause "as appropriate" makes the requirement optional                        REQ008 escape-clause
+examples/messy-brd.md                                     16 errors, 25 warnings
+  3:30    error    Placeholder "TBD" marks an unresolved decision         REQ014
+          hint     Resolve the value now, or track it in an open-questions log
+                   with an owner and a due date.
+  8:20    error    Link to missing anchor "#glossary"                     REQ024
+          hint     Update the reference to an existing ID/section, or lint the
+                   file that defines it in the same run.
+  12:32   error    "fast" has no measurable bound                         REQ004
+          hint     Replace "fast": state a bound (e.g. "within 200 ms at the
+                   95th percentile").
+  12:41   warning  Subjective term "user-friendly" cannot be tested       REQ003
+          hint     Replace "user-friendly": replace with an observable criterion
+                   (e.g. "90% of first-time users complete sign-up without
+                   help").
+  13:54   warning  Compound requirement: "and charge" joins a second      REQ006
+                   behaviour
+          hint     Split into two requirements: "The system shall validate the
+                   card number." and "The system shall charge the customer."
+  14:21   warning  Passive "shall be generated" does not name the actor   REQ005
+          hint     Name who or what does it, e.g. "The system shall generate
+                   invoices as appropriate."
+  14:40   error    Escape clause "as appropriate" makes the requirement   REQ008
+                   optional
           hint     "as appropriate": delete it and state the exact condition.
-  15:54   warning  Open-ended list "etc" leaves the scope undefined                                     REQ015 open-ended-list
+  15:54   warning  Open-ended list "etc" leaves the scope undefined       REQ015
           hint     "etc": list every item explicitly.
-  16:29   warning  Universal quantifier "always" cannot be verified exhaustively                        REQ009 universal-quantifier
+  16:29   warning  Universal quantifier "always" cannot be verified       REQ009
+                   exhaustively
           hint     "always": state the conditions and the verification window.
-  16:65   warning  Universal quantifier "all" cannot be verified exhaustively                           REQ009 universal-quantifier
-          hint     "all": bound the set (e.g. "all invoices in the current billing period").
-  17:23   warning  Mixes mandatory and optional keywords ("should" with shall/must) in one requirement  REQ016 optionality-mixing
-          hint     Use "shall" if it is mandatory; otherwise move it to a "Nice to have" section.
-  17:71   error    2 modal verbs ("should", "must") in one requirement                                  REQ007 multiple-shall
-          hint     Split into separate requirements, one obligation each, and give each its own ID.
-  18:12   warning  Trigger "if …" comes after the response; EARS puts the condition first               REQ021 ears-conformance
-          hint     Draft: "If the user enters a wrong password 5 times, then the system shall lock the account."
-  19:3    error    Duplicate requirement ID "REQ-003" (first defined at line 14)                        REQ023 duplicate-id
+  16:65   warning  Universal quantifier "all" cannot be verified          REQ009
+                   exhaustively
+          hint     "all": bound the set (e.g. "all invoices in the current
+                   billing period").
+  17:23   warning  Mixes mandatory and optional keywords ("should" with   REQ016
+                   shall/must) in one requirement
+          hint     Use "shall" if it is mandatory; otherwise move it to a "Nice
+                   to have" section.
+  17:71   error    2 modal verbs ("should", "must") in one requirement    REQ007
+          hint     Split into separate requirements, one obligation each, and
+                   give each its own ID.
+  18:12   warning  Trigger "if …" comes after the response; EARS puts     REQ021
+                   the condition first
+          hint     Draft: "If the user enters a wrong password 5 times, then the
+                   system shall lock the account."
+  19:3    error    Duplicate requirement ID "REQ-003" (first defined at   REQ023
+                   line 14)
           hint     Give this requirement the next unused ID.
-  19:42   warning  Subjective term "intuitive" cannot be tested                                         REQ003 subjective-terms
-          hint     Replace "intuitive": replace with a usability target (e.g. "completed in under 3 clicks by 9 of 10 test users").
-  19:68   warning  Weasel word "ideally" weakens the requirement                                        REQ002 weasel-words
-          hint     "ideally": remove it; a requirement is either required or not.
-  19:91   error    "instantly" has no measurable bound                                                  REQ004 unmeasurable-performance
+  19:42   warning  Subjective term "intuitive" cannot be tested           REQ003
+          hint     Replace "intuitive": replace with a usability target (e.g.
+                   "completed in under 3 clicks by 9 of 10 test users").
+  19:68   warning  Weasel word "ideally" weakens the requirement          REQ002
+          hint     "ideally": remove it; a requirement is either required or
+                   not.
+  19:91   error    "instantly" has no measurable bound                    REQ004
           hint     Replace "instantly": state a bound (e.g. "within 100 ms").
-  20:3    warning  Requirement has no ID                                                                REQ022 missing-id
+  20:3    warning  Requirement has no ID                                  REQ022
           hint     Prefix it with the next free ID, e.g. "REQ-042: …".
-  20:14   warning  Negative requirement "shall not" is hard to verify                                   REQ010 negative-requirement
-          hint     State the positive behaviour, e.g. "shall reject …", "shall display an error when …", "shall lock … after …".
-  21:46   warning  Number "30" after "every" has no unit                                                REQ013 missing-unit
+  20:14   warning  Negative requirement "shall not" is hard to verify     REQ010
+          hint     State the positive behaviour, e.g. "shall reject …", "shall
+                   display an error when …", "shall lock … after …".
+  21:46   warning  Number "30" after "every" has no unit                  REQ013
           hint     Add a unit, e.g. "every 30 seconds", "30 MB", "30 attempts".
-  21:56   error    2 modal verbs ("shall", "shall") in one requirement                                  REQ007 multiple-shall
-          hint     Split into separate requirements, one obligation each, and give each its own ID.
-  22:17   warning  Passive "shall be encrypted" does not name the actor                                 REQ005 passive-no-actor
-          hint     Name who or what does it, e.g. "The system shall encrypt data if possible, as described in section 7."
-  22:36   error    Escape clause "if possible" makes the requirement optional                           REQ008 escape-clause
-          hint     "if possible": delete it; state the requirement unconditionally or give the exact condition.
-  22:65   error    Reference to missing section 7                                                       REQ024 dangling-reference
-          hint     Update the reference to an existing ID/section, or lint the file that defines it in the same run.
-  23:36   error    Reference to undefined requirement "REQ-042"                                         REQ024 dangling-reference
-          hint     Update the reference to an existing ID/section, or lint the file that defines it in the same run.
-  23:53   warning  Vague term "robust" is not verifiable                                                REQ001 vague-adjective
-          hint     Replace "robust": name the failure it must survive (e.g. "continues serving reads when one node fails").
-  24:45   error    Placeholder "TBD" marks an unresolved decision                                       REQ014 tbd-placeholder
-          hint     Resolve the value now, or track it in an open-questions log with an owner and a due date.
-  28:30   error    "highly available" has no measurable bound                                           REQ004 unmeasurable-performance
-          hint     Replace "highly available": state the availability target (e.g. "99.95% monthly").
-  28:51   warning  Vague term "scalable" is not verifiable                                              REQ001 vague-adjective
-          hint     Replace "scalable": state load and growth targets (e.g. "supports 10,000 concurrent sessions").
-  29:30   warning  Comparative "faster" has no baseline                                                 REQ012 comparative-without-baseline
-          hint     Add the baseline and target, e.g. "faster than release 3.1 by at least 30%".
-  30:42   warning  Subjective term "seamless" cannot be tested                                          REQ003 subjective-terms
-          hint     Replace "seamless": state the concrete behaviour (e.g. "without re-entering credentials").
-  30:69   warning  Vague term "various" is not verifiable                                               REQ001 vague-adjective
+  21:56   error    2 modal verbs ("shall", "shall") in one requirement    REQ007
+          hint     Split into separate requirements, one obligation each, and
+                   give each its own ID.
+  22:17   warning  Passive "shall be encrypted" does not name the actor   REQ005
+          hint     Name who or what does it, e.g. "The system shall encrypt data
+                   if possible, as described in section 7."
+  22:36   error    Escape clause "if possible" makes the requirement      REQ008
+                   optional
+          hint     "if possible": delete it; state the requirement
+                   unconditionally or give the exact condition.
+  22:65   error    Reference to missing section 7                         REQ024
+          hint     Update the reference to an existing ID/section, or lint the
+                   file that defines it in the same run.
+  23:36   error    Reference to undefined requirement "REQ-042"           REQ024
+          hint     Update the reference to an existing ID/section, or lint the
+                   file that defines it in the same run.
+  23:53   warning  Vague term "robust" is not verifiable                  REQ001
+          hint     Replace "robust": name the failure it must survive (e.g.
+                   "continues serving reads when one node fails").
+  24:45   error    Placeholder "TBD" marks an unresolved decision         REQ014
+          hint     Resolve the value now, or track it in an open-questions log
+                   with an owner and a due date.
+  28:30   error    "highly available" has no measurable bound             REQ004
+          hint     Replace "highly available": state the availability target
+                   (e.g. "99.95% monthly").
+  28:51   warning  Vague term "scalable" is not verifiable                REQ001
+          hint     Replace "scalable": state load and growth targets (e.g.
+                   "supports 10,000 concurrent sessions").
+  29:30   warning  Comparative "faster" has no baseline                   REQ012
+          hint     Add the baseline and target, e.g. "faster than release 3.1 by
+                   at least 30%".
+  30:42   warning  Subjective term "seamless" cannot be tested            REQ003
+          hint     Replace "seamless": state the concrete behaviour (e.g.
+                   "without re-entering credentials").
+  30:69   warning  Vague term "various" is not verifiable                 REQ001
           hint     Replace "various": list the items explicitly.
-  30:152  warning  Universal quantifier "every" cannot be verified exhaustively                         REQ009 universal-quantifier
+  30:152  warning  Universal quantifier "every" cannot be verified        REQ009
+                   exhaustively
           hint     "every": bound the set.
-  30:205  warning  Ambiguous pronoun "their": the requirement names 3 things it could refer to          REQ011 ambiguous-pronoun
+  30:205  warning  Ambiguous pronoun "their": the requirement names 3     REQ011
+                   things it could refer to
           hint     Replace "their" with the noun it refers to.
-  30:225  warning  Universal quantifier "any" cannot be verified exhaustively                           REQ009 universal-quantifier
+  30:225  warning  Universal quantifier "any" cannot be verified          REQ009
+                   exhaustively
           hint     "any": bound the set or name the allowed values.
-  36:1    error    User story has no acceptance criteria                                                REQ018 missing-acceptance-criteria
-          hint     Add "Acceptance criteria:" with 2-6 testable bullets, or Given/When/Then scenarios.
-  36:1    warning  User story is missing its benefit ("so that …")                                      REQ019 user-story-format
-          hint     Use "As a <specific role>, I want <capability>, so that <benefit>."
-  40:1    warning  Story looks too big: 2 "and/or" in the goal (max 1)                                  REQ020 story-too-big
-          hint     Split by workflow step, business rule, data variation or happy/unhappy path, one goal per story.
-  47:3    error    "When" after "Then": scenario tests more than one action                             REQ025 gherkin-structure
+  36:1    error    User story has no acceptance criteria                  REQ018
+          hint     Add "Acceptance criteria:" with 2-6 testable bullets, or
+                   Given/When/Then scenarios.
+  36:1    warning  User story is missing its benefit ("so that …")        REQ019
+          hint     Use "As a <specific role>, I want <capability>, so that
+                   <benefit>."
+  40:1    warning  Story looks too big: 2 "and/or" in the goal (max 1)    REQ020
+          hint     Split by workflow step, business rule, data variation or
+                   happy/unhappy path, one goal per story.
+  47:3    error    "When" after "Then": scenario tests more than one      REQ025
+                   action
           hint     Split into one scenario per When/Then pair.
-  50:5    error    User story has no acceptance criteria                                                REQ018 missing-acceptance-criteria
-          hint     Add "Acceptance criteria:" with 2-6 testable bullets, or Given/When/Then scenarios.
-  50:5    warning  Story "Story: Notifications" has no "As a …, I want …, so that …" statement          REQ019 user-story-format
-          hint     Add a statement: "As a <specific role>, I want <capability>, so that <benefit>."
+  50:5    error    User story has no acceptance criteria                  REQ018
+          hint     Add "Acceptance criteria:" with 2-6 testable bullets, or
+                   Given/When/Then scenarios.
+  50:5    warning  Story "Story: Notifications" has no "As a …, I want    REQ019
+                   …, so that …" statement
+          hint     Add a statement: "As a <specific role>, I want <capability>,
+                   so that <benefit>."
 
-  Draft rewrites (deterministic, review before applying):
-  line 14 - - REQ-003: Invoices shall be generated as appropriate.
-          + - REQ-003: Invoices shall be generated.
-  line 15 - - REQ-004: The system shall support CSV, PDF, Excel, etc.
-          + - REQ-004: The system shall support CSV, PDF, Excel.
-  line 17 - - REQ-006: The system should allow customers to download invoices and must keep them for 7 years.
-          + - REQ-006: The system shall allow customers to download invoices and must keep them for 7 years.
-  line 18 - - REQ-007: The system shall lock the account if the user enters a wrong password 5 times.
-          + - REQ-007: If the user enters a wrong password 5 times, then the system shall lock the account.
-  line 19 - - REQ-003: The search page shall be more intuitive than before and ideally return results instantly.
-          + - REQ-003: The search page shall be more intuitive than before and return results instantly.
-  line 22 - - REQ-009: Data shall be encrypted if possible, as described in section 7.
-          + - REQ-009: Data shall be encrypted as described in section 7.
+  Draft rewrites (deterministic, review before applying)
+  line 14  - - REQ-003: Invoices shall be generated as appropriate.
+           + - REQ-003: Invoices shall be generated.
+  line 15  - - REQ-004: The system shall support CSV, PDF, Excel, etc.
+           + - REQ-004: The system shall support CSV, PDF, Excel.
+  line 17  - - REQ-006: The system should allow customers to download invoices
+             and must keep them for 7 years.
+           + - REQ-006: The system shall allow customers to download invoices
+             and must keep them for 7 years.
+  line 18  - - REQ-007: The system shall lock the account if the user enters a
+             wrong password 5 times.
+           + - REQ-007: If the user enters a wrong password 5 times, then the
+             system shall lock the account.
+  line 19  - - REQ-003: The search page shall be more intuitive than before and
+             ideally return results instantly.
+           + - REQ-003: The search page shall be more intuitive than before and
+             return results instantly.
+  line 22  - - REQ-009: Data shall be encrypted if possible, as described in
+             section 7.
+           + - REQ-009: Data shall be encrypted as described in section 7.
 
-✖ 66 problems (28 errors, 38 warnings)
+✖ 66 problems (28 errors, 38 warnings) in 3 of 4 files
+
+  Most common
+    7  REQ004  unmeasurable-performance
+    5  REQ009  universal-quantifier
+    5  REQ025  gherkin-structure
+    4  REQ003  subjective-terms
+    4  REQ005  passive-no-actor

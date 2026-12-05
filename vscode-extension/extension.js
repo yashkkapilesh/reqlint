@@ -6,7 +6,7 @@ const vscode = require('vscode');
 const path = require('node:path');
 const fs = require('node:fs');
 const { pathToFileURL } = require('node:url');
-const { toDiagnosticSpecs, disableComment } = require('./lib/convert.js');
+const { toDiagnosticSpecs, disableComment, fixTitle, ruleActionTitles } = require('./lib/convert.js');
 
 /** @type {vscode.DiagnosticCollection} */
 let collection;
@@ -67,7 +67,7 @@ async function lint(doc) {
     collection.set(doc.uri, diagnostics);
   } catch (err) {
     linters.clear();
-    vscode.window.setStatusBarMessage(`reqlint: ${err && err.message ? err.message : err}`, 5000);
+    vscode.window.setStatusBarMessage(`reqlint could not lint this file: ${err && err.message ? err.message : err}`, 5000);
   }
 }
 
@@ -88,31 +88,30 @@ const actions = {
       const s = specs.get(d);
       if (!s) continue;
       if (s.fix) {
-        const a = new vscode.CodeAction(
-          s.fix.text ? `reqlint: rewrite to "${s.fix.text.slice(0, 60)}"` : 'reqlint: delete the flagged phrase',
-          vscode.CodeActionKind.QuickFix,
-        );
+        const range = new vscode.Range(s.fix.range.startLine, s.fix.range.startChar, s.fix.range.endLine, s.fix.range.endChar);
+        const a = new vscode.CodeAction(fixTitle(doc.getText(range), s.fix.text), vscode.CodeActionKind.QuickFix);
         a.edit = new vscode.WorkspaceEdit();
-        a.edit.replace(doc.uri, new vscode.Range(s.fix.range.startLine, s.fix.range.startChar, s.fix.range.endLine, s.fix.range.endChar), s.fix.text);
+        a.edit.replace(doc.uri, range, s.fix.text);
         a.diagnostics = [d];
         a.isPreferred = true;
         out.push(a);
       }
-      if (s.ruleId) {
+      const titles = s.ruleId ? ruleActionTitles(s.ruleId, s.ruleName) : null;
+      if (s.ruleId && titles) {
         const line = doc.lineAt(d.range.start.line);
         const indent = line.text.slice(0, line.firstNonWhitespaceCharacterIndex);
         const comment = disableComment(doc.fileName, s.ruleId, indent);
         if (comment) {
-          const a = new vscode.CodeAction(`reqlint: disable ${s.ruleId} for this line`, vscode.CodeActionKind.QuickFix);
+          const a = new vscode.CodeAction(titles.disable, vscode.CodeActionKind.QuickFix);
           a.edit = new vscode.WorkspaceEdit();
           a.edit.insert(doc.uri, new vscode.Position(d.range.start.line, 0), comment);
           a.diagnostics = [d];
           out.push(a);
         }
       }
-      if (s.docsUrl) {
-        const a = new vscode.CodeAction(`reqlint: open ${s.ruleId} documentation`, vscode.CodeActionKind.QuickFix);
-        a.command = { command: 'vscode.open', title: 'Open docs', arguments: [vscode.Uri.parse(s.docsUrl)] };
+      if (s.docsUrl && titles) {
+        const a = new vscode.CodeAction(titles.docs, vscode.CodeActionKind.QuickFix);
+        a.command = { command: 'vscode.open', title: titles.docs, arguments: [vscode.Uri.parse(s.docsUrl)] };
         out.push(a);
       }
     }

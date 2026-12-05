@@ -35,7 +35,8 @@ reqlint treats every input document as **untrusted**:
 - No `eval`, `new Function`, child processes or shell commands are used by the engine (enforced by `npm run lint`).
 - Input files are size-capped (`maxFileSize`, default 5 MB; stdin 10 MB; config 1 MB).
 - All user-derived text in HTML and SVG output is escaped. HTML reports carry a strict
-  Content-Security-Policy (`default-src 'none'; style-src 'unsafe-inline'; img-src data:`) and contain no scripts.
+  Content-Security-Policy (`default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:`) and contain no scripts.
+  Fonts are embedded as data URIs; neither HTML nor SVG output loads anything from the network.
 - Markdown reports escape HTML and table syntax. GitHub annotations escape workflow-command metacharacters.
 - Configuration is JSON only. Config files cannot load code. Custom rules are JavaScript and only load
   through the explicit `--rulesdir` flag (or the Action's `rulesdir` input). Never point `--rulesdir` at
